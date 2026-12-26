@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import worker from '../dist/server/index.js';
+const request=(path,options,env={})=>worker.fetch(new Request('https://scentify.test'+path,options),env);
+const root=await request('/');assert.equal(root.status,200);const html=await root.text();assert.match(html,/hero-olive/);assert.match(html,/#95a361/);assert.match(html,/app\.html#\/compare/);assert.doesNotMatch(html,/const PERFUMES = \[/);
+const app=await request('/app.html');assert.equal(app.status,200);assert.match(await app.text(),/id="root"/);
+const catalog=await request('/catalog-data.json');assert.equal(catalog.status,200);const rows=await catalog.json();assert.equal(rows.length,2233);assert.equal(new Set(rows.map(p=>p.brand)).size,191);
+const env={SUPABASE_URL:'https://test.invalid',SUPABASE_ANON_KEY:'sb_publishable_test_public',OPENAI_API_KEY:'test-secret'};const cfg=await request('/api/config',undefined,env);assert.deepEqual(await cfg.json(),{url:env.SUPABASE_URL,anonKey:env.SUPABASE_ANON_KEY,ai:true});
+const ai=await request('/api/advisor',{method:'POST'});assert.equal(ai.status,503);
+console.log('PASS: original-design home, full-feature app, source-linked catalog counts, server config, secret isolation, disabled AI when unconfigured.');
+
+const blocked=await request('/api/config',undefined,{...env,SUPABASE_ANON_KEY:'sb_secret_not_public'});
+assert.deepEqual(await blocked.json(),{url:'',anonKey:'',ai:false});
+const legacy='test.'+Buffer.from(JSON.stringify({role:'anon'})).toString('base64url')+'.test';
+assert.equal((await (await request('/api/config',undefined,{SUPABASE_URL:env.SUPABASE_URL,SUPABASE_ANON_KEY:legacy})).json()).anonKey,legacy);
+const privileged='test.'+Buffer.from(JSON.stringify({role:'service_role'})).toString('base64url')+'.test';
+assert.equal((await (await request('/api/config',undefined,{...env,SUPABASE_ANON_KEY:privileged})).json()).anonKey,'');
+const robots=await request('/robots.txt');assert.equal(robots.status,200);assert.match(await robots.text(),/Sitemap: https:\/\/scentify.test\/sitemap.xml/);
+const sitemap=await request('/sitemap.xml');assert.equal(sitemap.status,200);assert.match(sitemap.headers.get('content-type'),/application\/xml/);assert.match(await sitemap.text(),/<loc>https:\/\/scentify.test\/<\/loc>/);
+const icon=await request('/favicon.ico');assert.equal(icon.status,200);assert.equal(icon.headers.get('content-type'),'image/x-icon');assert.ok((await icon.arrayBuffer()).byteLength>100);
+const missing=await request('/qa-nonexistent');assert.equal(missing.status,404);assert.match(await missing.text(),/صفحه پیدا نشد/);
+const head=await request('/',{method:'HEAD'});assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);
+assert.equal((await request('/',{method:'POST'})).status,405);
+console.log('PASS: favicon, robots, sitemap, HTML 404, HEAD, method handling, privileged API key safeguard.');

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {textGuide} from './advisor-rules.ts';import {seed,type Perfume} from './catalog.ts';
+const fresh:Perfume={...seed[0],id:'fresh',accords:['مرکباتی','تازه'],family:['مرکباتی'],seasons:['تابستان'],notes:['Bergamot | ترنج'],longevity:null};
+const sweet:Perfume={...fresh,id:'sweet',accords:['مرکباتی','شیرین'],notes:['Vanilla | وانیل']};
+test('Persian advisor ranks actual catalog IDs and excludes known sweetness',()=>{const r=textGuide('یه عطر خنک و تمیز برای تابستون می‌خوام که شیرین نباشه و ماندگاری خوبی داشته باشه.',[fresh,sweet]);assert.deepEqual(r.ids,['fresh']);assert.match(r.summary,/ماندگاری بالا/);assert.match(r.summary,/تضمین نمی‌کند/);assert.ok(r.matches[0].reasons.includes('تابستان'));});
+test('unsupported and unmatched queries do not invent perfumes',()=>{assert.deepEqual(textGuide('xyzxyz',[fresh]).ids,[]);assert.deepEqual(textGuide('عطر با نت قهوه',[fresh]).ids,[]);assert.deepEqual(textGuide('عطر خنک',[]).ids,[]);});
+test('exact Persian and English note keywords match catalog evidence',()=>{assert.deepEqual(textGuide('bergamot',[fresh]).ids,['fresh']);assert.deepEqual(textGuide('ترنج',[fresh]).ids,['fresh']);});

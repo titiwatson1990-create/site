@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import fs from 'node:fs';
+import {adaptRow, isCatalogRow, filterHome, paginate, mostCommonNotes, missing, safeHttps} from './home-data.ts';
+import {blankFilters, type Perfume} from './catalog.ts';
+const raw=JSON.parse(fs.readFileSync(new URL('../public/catalog-data.json',import.meta.url),'utf8')) as Perfume[];
+const rows=raw.map(adaptRow);
+test('all 2233 real catalog records adapt without altering source facts',()=>{assert.equal(rows.length,2233);assert.equal(new Set(rows.map(p=>p.brandEn)).size,191);assert.ok(raw.every(isCatalogRow));assert.ok(rows.every((p,i)=>p.source===raw[i].source_url&&p.name===raw[i].name&&p.top.join()===raw[i].top.join()&&p.year===(raw[i].year??missing)));});
+test('home bilingual and combined filters include only matching catalog rows',()=>{const found=filterHome(rows,{...blankFilters,q:'چوب',family:'چوبی'},false,[]);assert.ok(found.length);assert.ok(found.every(p=>p.families.includes('چوبی')));const brand=filterHome(rows,{...blankFilters,brand:'CHANEL'},false,[]);assert.ok(brand.length);assert.ok(brand.every(p=>p.brandEn==='CHANEL'));assert.equal(filterHome(rows,{...blankFilters,q:'نت غیرواقعی ناموجود xyz'},false,[]).length,0);});
+test('pagination and bookmarks are bounded and real',()=>{assert.equal(paginate(rows,1).items.length,12);assert.equal(paginate(rows,999).page,Math.ceil(rows.length/12));assert.equal(paginate(rows,999).items.length,(rows.length%12||12));assert.deepEqual(filterHome(rows,blankFilters,true,[rows[3].id]).map(p=>p.id),[rows[3].id]);assert.ok(mostCommonNotes(rows).every(note=>rows.some(p=>p.allNotes.includes(note))));});
+test('no unsafe URL and invalid catalog row is rejected',()=>{assert.equal(safeHttps('javascript:alert(1)'),'');assert.equal(safeHttps('https://u:p@example.com/'),'');assert.equal(isCatalogRow({...raw[0],source_url:'javascript:alert(1)'}),false);assert.equal(isCatalogRow({...raw[0],notes:null}),false);});

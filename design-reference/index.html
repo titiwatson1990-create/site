@@ -1,0 +1,3478 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="moderne">
+  <title>Scentify | بانک اطلاعات تخصصی عطرها</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lexend:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Base Moderne palette adapted with warm cream & olive hero */
+      --background: #f5efe0;
+      --surface-container-low: #fbf7ec;
+      --surface-container: #eae1cc;
+      --surface-container-high: #ded2b7;
+
+      /* Olive Hero & Retro Surfaces */
+      --hero-olive: #95a361;
+      --hero-olive-soft: #b3bf84;
+      --hero-olive-deep: #7a8848;
+
+      /* Ink & Black Pills */
+      --on-surface: #181815;
+      --on-surface-variant: #4a483f;
+      --pill-black: #181815;
+      --pill-black-hover: #31312b;
+      --on-pill-black: #fbf7ec;
+
+      /* Rules */
+      --outline: #181815;
+      --outline-variant: #d2c7af;
+
+      /* Accents */
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #c7dfd7;
+      --on-primary-container: #134744;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --tertiary-wash: #f4e2b3;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      /* Semantic & Focus */
+      --positive: #2d6a4f;
+      --warning: #b07414;
+      --focus: #1f6f6b;
+
+      /* Data series */
+      --data-1: #1f6f6b;
+      --data-2: #ad431b;
+      --data-3: #8c6512;
+      --data-4: #5f6f32;
+      --data-context: #c9bfa9;
+
+      /* Fonts (Vazirmatn first for Persian RTL, paired with Lexend & DM Serif Display) */
+      --font-headline: 'Vazirmatn', 'DM Serif Display', sans-serif;
+      --font-body: 'Vazirmatn', 'Lexend', sans-serif;
+      --font-label: 'Vazirmatn', 'Lexend', sans-serif;
+      --font-latin-display: 'DM Serif Display', 'Vazirmatn', serif;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 1.5rem;
+      --rounded-xl: 2rem;
+      --rounded-full: 9999px;
+
+      /* Borders & Effects */
+      --ink-border: 2px solid var(--outline);
+      --ink-border-thin: 1.5px solid var(--outline);
+      --shadow-ink-sm: 0 3px 0 var(--outline);
+      --shadow-ink-md: 0 5px 0 var(--outline);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-latin-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .brand-sep {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1.5px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Pill Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-pill-black {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    .btn-pill-black:hover {
+      background-color: var(--pill-black-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-black:active {
+      transform: translateY(0);
+    }
+
+    .btn-pill-cream {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    .btn-pill-cream:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-olive {
+      background-color: var(--hero-olive-soft);
+      color: var(--on-surface);
+    }
+
+    .btn-pill-olive:hover {
+      background-color: var(--hero-olive);
+    }
+
+    .btn-pill.is-active {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+    }
+
+    /* Retro Stars */
+    .retro-star {
+      display: inline-block;
+      flex-shrink: 0;
+      color: var(--on-surface);
+    }
+
+    .retro-star-light {
+      color: var(--surface-container-low);
+    }
+
+    .retro-star-gold {
+      color: var(--tertiary);
+    }
+
+    /* Hero Section */
+    .hero-olive {
+      position: relative;
+      background-color: var(--hero-olive);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-ink-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: fit-content;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .hero-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--hero-olive-soft);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .hero-stat-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 900;
+    }
+
+    /* Hero Spotlight Pyramid Preview */
+    .hero-spotlight {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-ink-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .spotlight-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--ink-border-thin);
+      padding-bottom: var(--space-sm);
+    }
+
+    .spotlight-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .spotlight-brand {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Animated Feature Marquee */
+    .marquee-frame {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      gap: var(--space-lg);
+      animation: marqueeFlow 28s linear infinite;
+    }
+
+    .marquee-frame:hover .marquee-track,
+    .marquee-frame:focus-within .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-md);
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-pill-black);
+    }
+
+    @keyframes marqueeFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+
+    /* Olfactory Insights Strip */
+    .insights-panel {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .family-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .family-bar-btn {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: var(--space-sm);
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      text-align: right;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .family-bar-btn:hover,
+    .family-bar-btn.is-selected {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .family-bar-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .family-bar-track {
+      height: 14px;
+      background-color: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .family-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--hero-olive);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .family-bar-btn.is-selected .family-bar-fill {
+      background-color: var(--pill-black);
+    }
+
+    .family-bar-count {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    .quick-notes-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .note-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--ink-border-thin);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .note-chip:hover {
+      background-color: var(--tertiary-wash);
+      transform: translateY(-1px);
+    }
+
+    .note-chip.is-active {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+    }
+
+    /* Filter Console */
+    .filter-console {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-ink-sm);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .pill-input,
+    .pill-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .pill-select {
+      padding-inline-end: var(--space-xl);
+    }
+
+    .filter-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--ink-border-thin);
+      padding-top: var(--space-md);
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--tertiary-wash);
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 800;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Explorer Workspace (2-Column Catalog + Sticky Dossier) */
+    .explorer-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .perfume-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .perfume-card {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      height: 100%;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .perfume-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-ink-md);
+    }
+
+    .perfume-card.is-selected {
+      background-color: var(--primary-container);
+      box-shadow: var(--shadow-ink-md);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .card-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface-container);
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      border: var(--ink-border-thin);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .bookmark-btn:hover {
+      background-color: var(--tertiary-wash);
+    }
+
+    .bookmark-btn.is-saved {
+      background-color: var(--pill-black);
+      color: var(--tertiary);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+
+    .meta-tag-olive {
+      background-color: var(--hero-olive-soft);
+    }
+
+    .card-accords-line {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .card-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1.5px dashed var(--outline-variant);
+    }
+
+    .card-season-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-pill-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+    }
+
+    /* Sticky Olfactory Dossier Inspector */
+    .dossier-panel {
+      position: sticky;
+      top: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-ink-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .dossier-head {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: var(--ink-border);
+      padding-bottom: var(--space-md);
+    }
+
+    .dossier-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .dossier-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .dossier-subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Olfactory Pyramid Visual */
+    .pyramid-box {
+      background-color: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .pyramid-tier {
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      position: relative;
+    }
+
+    .pyramid-tier-top {
+      background-color: var(--tertiary-wash);
+    }
+
+    .pyramid-tier-mid {
+      background-color: var(--primary-container);
+    }
+
+    .pyramid-tier-base {
+      background-color: var(--hero-olive-soft);
+    }
+
+    .tier-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tier-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .tier-en {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .tier-notes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tier-note-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tier-note-pill:hover {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+    }
+
+    .unregistered-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Accords & Seasons inside Dossier */
+    .dossier-block {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .dossier-block-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .accords-bars {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .accord-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .accord-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .accord-track {
+      height: 12px;
+      background-color: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .accord-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+    }
+
+    .accord-row:nth-child(2) .accord-fill {
+      background-color: var(--secondary);
+    }
+
+    .accord-row:nth-child(3) .accord-fill {
+      background-color: var(--hero-olive-deep);
+    }
+
+    .accord-row:nth-child(4) .accord-fill {
+      background-color: var(--tertiary);
+    }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .season-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .season-pill.is-suitable {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+    }
+
+    .specs-table {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--background);
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .spec-item {
+      display: grid;
+      gap: 2px;
+    }
+
+    .spec-key {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .spec-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      overflow-wrap: break-word;
+    }
+
+    .record-id-line {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      word-break: break-all;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Retailers Section */
+    .retailers-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .retailers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .retailer-card {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-ink-sm);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+    }
+
+    .retailer-card:nth-child(2n) {
+      background-color: var(--tertiary-wash);
+    }
+
+    .retailer-card:nth-child(3) {
+      background-color: var(--primary-container);
+    }
+
+    .retailer-card:nth-child(4) {
+      background-color: var(--hero-olive-soft);
+    }
+
+    .retailer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .retailer-name {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+
+    .retailer-badge {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+      border-radius: var(--rounded-full);
+      padding: 3px var(--space-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .retailer-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    .retailer-domain {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      background-color: var(--surface-container-low);
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded-full);
+      padding: 3px var(--space-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Clean Minimal Footer */
+    .site-footer {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-md) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Container queries for perfume cards */
+    @container (max-width: 320px) {
+      .perfume-card {
+        padding: var(--space-md);
+      }
+      .card-action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 980px) {
+      .hero-olive,
+      .insights-panel,
+      .explorer-workspace {
+        grid-template-columns: 1fr;
+      }
+      .dossier-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .site-header {
+        border-radius: var(--rounded-lg);
+        padding: var(--space-sm) var(--space-md);
+      }
+      .hero-olive {
+        padding: var(--space-lg);
+      }
+      .site-footer {
+        border-radius: var(--rounded-lg);
+        padding: var(--space-md);
+        justify-content: center;
+        text-align: center;
+      }
+      .specs-table {
+        grid-template-columns: 1fr;
+      }
+      .season-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Minimal Clean Header -->
+    <header class="site-header">
+      <a href="#top" class="brand-lockup">
+        <svg class="retro-star" width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 0L19.6 11.4L31 11.4L21.8 18.4L25.4 29.8L16 22.8L6.6 29.8L10.2 18.4L1 11.4L12.4 11.4Z"/>
+        </svg>
+        <span class="brand-wordmark"><bdi dir="ltr">SCENTIFY</bdi></span>
+        <span class="brand-sep">|</span>
+        <span>سنتیفای</span>
+      </a>
+
+      <nav class="nav-links" aria-label="ناوبری اصلی">
+        <a href="#explorer" class="nav-pill">بانک عطرها</a>
+        <a href="#search-console" class="nav-pill">جستجوی پیشرفته</a>
+        <a href="#retailers" class="nav-pill">فروشگاه‌های معتبر</a>
+        <button type="button" id="saved-filter-btn" class="btn-pill btn-pill-cream btn-pill-sm" onclick="toggleSavedOnly()">
+          <i data-lucide="bookmark" width="16" height="16"></i>
+          <span>منتخب‌ها (<span id="saved-count">۰</span>)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Olive Green Hero Section -->
+    <section id="top" class="hero-olive" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <div class="hero-kicker">
+          <svg class="retro-star" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+          </svg>
+          <span>بانک اطلاعات تخصصی عطرها</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">کالبدشکافی دقیق هرم بویایی و شناسنامه عطرها</h1>
+        <p class="hero-subtitle">
+          جستجو و بررسی تخصصی نت‌های ابتدایی، میانی و پایانی، آکوردهای اصلی و فصل مناسب استفاده در مرجع فارسی عطرهای بین‌المللی.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#explorer" class="btn-pill btn-pill-black">
+            <span>مشاهده بانک عطرها</span>
+            <i data-lucide="arrow-down-left" width="18" height="18"></i>
+          </a>
+          <button type="button" class="btn-pill btn-pill-cream" onclick="focusSearchBox()">
+            <i data-lucide="sliders-horizontal" width="18" height="18"></i>
+            <span>فیلتر بر اساس نت و برند</span>
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-pill">
+            <svg class="retro-star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+            </svg>
+            <span class="hero-stat-num">۱٬۶۸۴</span>
+            <span>رکورد مرجع کل</span>
+          </div>
+          <div class="hero-stat-pill">
+            <span class="hero-stat-num">۱۷۱</span>
+            <span>برند ثبت‌شده</span>
+          </div>
+          <div class="hero-stat-pill">
+            <span class="hero-stat-num" id="indexed-sample-count">۶۴</span>
+            <span>شناسنامه کامل در ویترین</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Featured Pyramid Card -->
+      <aside class="hero-spotlight" aria-label="پیش‌نمایش هرم بویایی">
+        <div class="spotlight-header">
+          <div>
+            <h2 class="spotlight-title" id="hero-spot-name"><bdi dir="ltr">Arancia Di Capri La Riserva</bdi></h2>
+            <div class="spotlight-brand" id="hero-spot-brand">آکوا دی پارما • <bdi dir="ltr">Eau de Parfum</bdi></div>
+          </div>
+          <svg class="retro-star" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+          </svg>
+        </div>
+
+        <div class="pyramid-tier pyramid-tier-top">
+          <div class="tier-label-row">
+            <span class="tier-name">نت ابتدایی</span>
+            <span class="tier-en"><bdi dir="ltr">Top Notes</bdi></span>
+          </div>
+          <div class="tier-notes-list" id="hero-spot-top"></div>
+        </div>
+
+        <div class="pyramid-tier pyramid-tier-mid">
+          <div class="tier-label-row">
+            <span class="tier-name">نت میانی</span>
+            <span class="tier-en"><bdi dir="ltr">Heart Notes</bdi></span>
+          </div>
+          <div class="tier-notes-list" id="hero-spot-mid"></div>
+        </div>
+
+        <div class="pyramid-tier pyramid-tier-base">
+          <div class="tier-label-row">
+            <span class="tier-name">نت پایانی</span>
+            <span class="tier-en"><bdi dir="ltr">Base Notes</bdi></span>
+          </div>
+          <div class="tier-notes-list" id="hero-spot-base"></div>
+        </div>
+
+        <button type="button" class="btn-pill btn-pill-black btn-pill-sm" onclick="cycleHeroPerfume()">
+          <i data-lucide="sparkles" width="16" height="16"></i>
+          <span>نمایش تصادفی عطر بعدی</span>
+        </button>
+      </aside>
+    </section>
+
+    <!-- Animated Feature Marquee Strip -->
+    <div class="marquee-frame" aria-label="نوار ویژگی‌های بانک عطرها">
+      <div class="marquee-track">
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          هرم بویایی سه‌لایه
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          تحلیل آکوردهای اصلی
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          جستجوی دو‌زبانه نت‌ها
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          تقویم فصلی مصرف
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          فیلتر گروه بویایی و برند
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          معرفی فروشگاه‌های معتبر ایرانی
+        </span>
+        <!-- Duplicate track for seamless loop -->
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          هرم بویایی سه‌لایه
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          تحلیل آکوردهای اصلی
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          جستجوی دو‌زبانه نت‌ها
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          تقویم فصلی مصرف
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          فیلتر گروه بویایی و برند
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          معرفی فروشگاه‌های معتبر ایرانی
+        </span>
+      </div>
+    </div>
+
+    <!-- Olfactory Family Distribution & Quick Note Filters -->
+    <section class="insights-panel" aria-labelledby="insights-heading">
+      <div>
+        <div class="section-heading-row">
+          <svg class="retro-star" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+          </svg>
+          <h2 id="insights-heading" class="section-heading">توزیع گروه‌های بویایی (فیلتر سریع)</h2>
+        </div>
+        <div id="family-bars" class="family-bars"></div>
+      </div>
+
+      <div>
+        <div class="section-heading-row">
+          <svg class="retro-star" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+          </svg>
+          <h2 class="section-heading">نت‌های کلیدی پرکاربرد</h2>
+        </div>
+        <div id="quick-notes-wrap" class="quick-notes-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Advanced Search & Filter Console -->
+    <section id="search-console" class="filter-console" aria-labelledby="search-heading">
+      <div class="section-heading-row">
+        <svg class="retro-star" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+        </svg>
+        <h2 id="search-heading" class="section-heading">جستجو و فیلتر پیشرفته عطرها</h2>
+      </div>
+
+      <div class="filter-grid">
+        <div class="field-group">
+          <label for="search-input" class="field-label">نام عطر، برند یا نت (فارسی / انگلیسی)</label>
+          <input id="search-input" type="search" class="pill-input" oninput="applyFilters()" placeholder="مثال: ترنج، Aventus، یاس، افنان...">
+        </div>
+
+        <div class="field-group">
+          <label for="brand-select" class="field-label">فیلتر برند</label>
+          <select id="brand-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه برندها</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="family-select" class="field-label">گروه بویایی</label>
+          <select id="family-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه گروه‌های بویایی</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="note-select" class="field-label">نت بویایی</label>
+          <select id="note-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه نت‌ها</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="season-select" class="field-label">فصل مناسب</label>
+          <select id="season-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه فصول</option>
+            <option value="بهار">بهار</option>
+            <option value="تابستان">تابستان</option>
+            <option value="پاییز">پاییز</option>
+            <option value="زمستان">زمستان</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="conc-select" class="field-label">غلظت عطر</label>
+          <select id="conc-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه غلظت‌ها</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-footer-bar">
+        <div class="result-badge" id="result-counter">نمایش ۶۴ عطر</div>
+        <div class="filter-actions-row">
+          <button type="button" class="btn-pill btn-pill-cream btn-pill-sm" onclick="resetAllFilters()">
+            <i data-lucide="rotate-ccw" width="16" height="16"></i>
+            <span>پاک کردن فیلترها</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Olfactory Dossier Explorer -->
+    <section id="explorer" class="explorer-workspace" aria-label="فهرست عطرها و شناسنامه تخصصی">
+      <div>
+        <div id="perfume-grid" class="perfume-grid"></div>
+      </div>
+
+      <aside id="dossier-panel" class="dossier-panel" aria-labelledby="dossier-heading">
+        <div class="dossier-head">
+          <div class="dossier-title-row">
+            <div>
+              <span class="card-brand-pill" id="dossier-brand">آکوا دی پارما</span>
+              <h2 id="dossier-heading" class="dossier-title"><bdi dir="ltr">Arancia di Capri</bdi></h2>
+            </div>
+            <button type="button" id="dossier-bookmark-btn" class="bookmark-btn" aria-label="نشان کردن این عطر" onclick="toggleCurrentBookmark()">
+              <i data-lucide="bookmark" width="18" height="18"></i>
+            </button>
+          </div>
+          <p class="dossier-subtitle" id="dossier-conc-family">Eau de Toilette • گروه بویایی: مرکباتی</p>
+        </div>
+
+        <!-- 3-Tier Olfactory Pyramid -->
+        <div class="dossier-block">
+          <h3 class="dossier-block-title">
+            <i data-lucide="layers" width="18" height="18"></i>
+            <span>هرم بویایی (کلیک روی هر نت برای فیلتر)</span>
+          </h3>
+          <div class="pyramid-box">
+            <div class="pyramid-tier pyramid-tier-top">
+              <div class="tier-label-row">
+                <span class="tier-name">نت ابتدایی</span>
+                <span class="tier-en"><bdi dir="ltr">Top Notes</bdi></span>
+              </div>
+              <div class="tier-notes-list" id="dossier-top-notes"></div>
+            </div>
+
+            <div class="pyramid-tier pyramid-tier-mid">
+              <div class="tier-label-row">
+                <span class="tier-name">نت میانی</span>
+                <span class="tier-en"><bdi dir="ltr">Heart Notes</bdi></span>
+              </div>
+              <div class="tier-notes-list" id="dossier-mid-notes"></div>
+            </div>
+
+            <div class="pyramid-tier pyramid-tier-base">
+              <div class="tier-label-row">
+                <span class="tier-name">نت پایانی</span>
+                <span class="tier-en"><bdi dir="ltr">Base Notes</bdi></span>
+              </div>
+              <div class="tier-notes-list" id="dossier-base-notes"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Accords -->
+        <div class="dossier-block">
+          <h3 class="dossier-block-title">
+            <i data-lucide="sparkles" width="18" height="18"></i>
+            <span>آکوردهای اصلی</span>
+          </h3>
+          <div class="accords-bars" id="dossier-accords"></div>
+        </div>
+
+        <!-- Suitable Seasons -->
+        <div class="dossier-block">
+          <h3 class="dossier-block-title">
+            <i data-lucide="sun" width="18" height="18"></i>
+            <span>فصل‌های مناسب استفاده</span>
+          </h3>
+          <div class="season-grid" id="dossier-seasons"></div>
+        </div>
+
+        <!-- Technical Metadata -->
+        <div class="dossier-block">
+          <h3 class="dossier-block-title">
+            <i data-lucide="file-text" width="18" height="18"></i>
+            <span>اطلاعات شناسنامه سند</span>
+          </h3>
+          <div class="specs-table" id="dossier-specs"></div>
+          <div class="record-id-line" id="dossier-all-notes"></div>
+          <div class="record-id-line" id="dossier-id"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Trusted Iranian Retailers Section -->
+    <section id="retailers" class="retailers-section" aria-labelledby="retailers-heading">
+      <div class="section-heading-row">
+        <svg class="retro-star" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+        </svg>
+        <h2 id="retailers-heading" class="section-heading">فروشگاه‌های معتبر عرضه‌کننده عطر در ایران</h2>
+      </div>
+
+      <div class="retailers-grid">
+        <article class="retailer-card">
+          <div>
+            <div class="retailer-head">
+              <h3 class="retailer-name">سفیر</h3>
+              <span class="retailer-badge">شبکه شعب حضوری</span>
+            </div>
+            <p class="retailer-desc">
+              زنجیره تخصصی عرضه عطر و محصولات زیبایی با تمرکز بر ضمانت اصالت کالا، تنوع برندهای دیزاینر بین‌المللی و امکان تست حضوری در شعب متعدد.
+            </p>
+          </div>
+          <div class="retailer-domain">
+            <i data-lucide="store" width="15" height="15"></i>
+            <span dir="ltr">safirstores.com</span>
+          </div>
+        </article>
+
+        <article class="retailer-card">
+          <div>
+            <div class="retailer-head">
+              <h3 class="retailer-name">میثم عطر</h3>
+              <span class="retailer-badge">مرجع باسابقه</span>
+            </div>
+            <p class="retailer-desc">
+              مجموعه تخصصی و باسابقه در بازار عطر ایران؛ ارائه‌دهنده عطرهای اورجینال برندهای کلاسیک و مدرن همراه با مشاوره تخصصی انتخاب رایحه.
+            </p>
+          </div>
+          <div class="retailer-domain">
+            <i data-lucide="store" width="15" height="15"></i>
+            <span dir="ltr">meysamatr.com</span>
+          </div>
+        </article>
+
+        <article class="retailer-card">
+          <div>
+            <div class="retailer-head">
+              <h3 class="retailer-name">عطر افشان</h3>
+              <span class="retailer-badge">بانک و جامعه عطر</span>
+            </div>
+            <p class="retailer-desc">
+              پایگاه تخصصی نقد و بررسی عطر در ایران با آرشیو گسترده برندهای نیش و دیزاینر، ثبت بازخورد کاربران و دسترسی به نسخه‌های کمیاب.
+            </p>
+          </div>
+          <div class="retailer-domain">
+            <i data-lucide="store" width="15" height="15"></i>
+            <span dir="ltr">atrafshan.ir</span>
+          </div>
+        </article>
+
+        <article class="retailer-card">
+          <div>
+            <div class="retailer-head">
+              <h3 class="retailer-name">روژا</h3>
+              <span class="retailer-badge">بوتیک تخصصی عطر</span>
+            </div>
+            <p class="retailer-desc">
+              فروشگاه تخصصی عطر و کلکسیون‌های لوکس عطرسازی جهان؛ ارائه مشاوره حرفه‌ای بویایی و دسترسی به جدیدترین عرضه‌های خانه عطرهای معتبر.
+            </p>
+          </div>
+          <div class="retailer-domain">
+            <i data-lucide="store" width="15" height="15"></i>
+            <span dir="ltr">rojashop.com</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <span><bdi dir="ltr">SCENTIFY</bdi> | بانک اطلاعات تخصصی عطرها</span>
+      <span>منبع داده‌ها: <bdi dir="ltr">Scento (CC BY 4.0)</bdi> و <bdi dir="ltr">10ML Fragrance Index</bdi></span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const PERFUMES = [
+      {
+        id: `scento-abercrombie-and-fitch-fierce-cologne`,
+        name: `Fierce Cologne`,
+        faName: `Fierce Cologne`,
+        brandEn: `Abercrombie & Fitch`,
+        brandFa: `ابرکرومبی اند فیچ`,
+        conc: `Cologne`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `تازه`, `مرکباتی`, `خاکی`],
+        top: [`Lemon | لیمو`, `Fir Balsam | صمغ نراد`, `Cardamom | هل`, `Petitgrain | پتی گرین`, `Orange | پرتقال`],
+        mid: [`Jasmine | یاس`, `Lily of the Valley | گل برف`, `Rosemary | رزماری`, `Rose | رز`],
+        base: [`Rosewood | چوب رز`, `Oakmoss | خزه بلوط`, `Musk | مشک`, `Vetiver | خس خس`]
+      },
+      {
+        id: `scento-acqua-di-parma-arancia-di-capri`,
+        name: `Arancia di Capri`,
+        faName: `Arancia di Capri`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Toilette`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مرکباتی`, `تازه`, `ادویه ای`, `گرم`],
+        top: [`Mandarin | نارنگی`, `Orange | پرتقال`, `Lemon | لیمو`],
+        mid: [`Petitgrain | پتی گرین`, `Cardamom | هل`],
+        base: [`Musk | مشک`, `Caramel | کارامل`]
+      },
+      {
+        id: `scento-acqua-di-parma-arancia-di-capri-la-riserva`,
+        name: `Arancia Di Capri La Riserva`,
+        faName: `Arancia Di Capri La Riserva`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`, `سبز`],
+        seasons: [`بهار`, `تابستان`],
+        accords: [`تازه`, `مرکباتی`, `گیاهی`, `شور`],
+        top: [`Blood Orange | پرتقال خونی`, `Mandarin | نارنگی`, `Petitgrain | پتی گرین`],
+        mid: [`Rosemary | رزماری`, `Basil | ریحان`, `Salt | نمک`],
+        base: [`Cedarwood | چوب سدر`, `Ambrettolide`, `Suede | جیر`]
+      },
+      {
+        id: `scento-acqua-di-parma-blu-mediterraneo-bergamotto-di-calabria`,
+        name: `Blu Mediterraneo Bergamotto di Calabria`,
+        faName: `Blu Mediterraneo Bergamotto di Calabria`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Toilette`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مرکباتی`, `ادویه ای`, `گرم`, `چوبی`],
+        top: [`Bergamot | ترنج`, `Lemon | لیمو`],
+        mid: [`Cedarwood | چوب سدر`, `Ginger | زنجبیل`],
+        base: [`Vetiver | خس خس`, `Benzoin | بنزوئین`, `Musk | مشک`]
+      },
+      {
+        id: `scento-acqua-di-parma-buongiorno`,
+        name: `Buongiorno`,
+        faName: `Buongiorno`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`سبز`, `مرکباتی`],
+        seasons: [`بهار`, `تابستان`],
+        accords: [`تازه`, `گیاهی`, `مرکباتی`, `چوبی`],
+        top: [`Lemon | لیمو`, `Mint | نعناع`, `Rosemary | رزماری`, `Basil | ریحان`, `Petitgrain | پتی گرین`],
+        mid: [`Lavandin | لاواندین`, `Petitgrain | پتی گرین`],
+        base: [`Cedarwood | چوب سدر`, `Amber | عنبر`, `Musk | مشک`]
+      },
+      {
+        id: `scento-acqua-di-parma-buongiorno-buonanotte`,
+        name: `Buongiorno Buonanotte`,
+        faName: `Buongiorno Buonanotte`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`چوبی`, `پودری`, `گرم`, `مرکباتی`],
+        top: [`Bergamot | ترنج`, `Frankincense | کندر`, `Pink Pepper | فلفل صورتی`],
+        mid: [`Iris | زنبق`, `Guaiac Wood | چوب گایاک`],
+        base: [`Musk | مشک`, `Cedarwood | چوب سدر`, `Cashmere Wood | چوب کشمیر`]
+      },
+      {
+        id: `scento-acqua-di-parma-colonia-cologne`,
+        name: `Colonia`,
+        faName: `Colonia`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Cologne`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`سبز`, `مرکباتی`],
+        seasons: [`بهار`, `تابستان`],
+        accords: [`تازه`, `گیاهی`, `مرکباتی`, `خاکی`],
+        top: [`Lemon | لیمو`, `Orange | پرتقال`, `Bergamot | ترنج`],
+        mid: [`Lavender | اسطوخودوس`, `Rosemary | رزماری`, `Verbena`, `Rose | رز`],
+        base: [`Vetiver | خس خس`, `Sandalwood | چوب صندل`, `Patchouli | نعناع هندی`]
+      },
+      {
+        id: `scento-acqua-di-parma-colonia-essenza`,
+        name: `Colonia Essenza`,
+        faName: `Colonia Essenza`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Cologne`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مرکباتی`, `گلی`, `تازه`, `خاکی`],
+        top: [`Lemon | لیمو`, `Orange | پرتقال`, `Bergamot | ترنج`, `Mandarin | نارنگی`, `Grapefruit | گریپ فروت`, `Neroli | نرولی`, `Petitgrain | پتی گرین`],
+        mid: [`Rosemary | رزماری`, `Lily of the Valley | گل برف`, `Rose | رز`, `Jasmine | یاس`, `Clove | میخک`],
+        base: [`Vetiver | خس خس`, `Patchouli | نعناع هندی`, `Musk | مشک`, `Amber | عنبر`]
+      },
+      {
+        id: `scento-acqua-di-parma-fico-di-amalfi`,
+        name: `Fico di Amalfi`,
+        faName: `Fico di Amalfi`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Toilette`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`, `چوبی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مرکباتی`, `چوبی`, `تازه`, `میوه ای`],
+        top: [`Lemon | لیمو`, `Bergamot | ترنج`, `Grapefruit | گریپ فروت`],
+        mid: [`Fig | انجیر`, `Pink Pepper | فلفل صورتی`, `Jasmine | یاس`],
+        base: [`Fig Wood`, `Cedarwood | چوب سدر`, `Benzoin | بنزوئین`]
+      },
+      {
+        id: `scento-acqua-di-parma-gelsomino-a-freddo`,
+        name: `Gelsomino A Freddo`,
+        faName: `Gelsomino A Freddo`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `سبز`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`تازه`, `خاکی`, `سبز`, `گلی`],
+        top: [`Lemon | لیمو`, `Pink Pepper | فلفل صورتی`, `Artemisia | درمنه`],
+        mid: [`Jasmine | یاس`, `Tea | چای`, `Iris | زنبق`],
+        base: [`Guaiac Wood | چوب گایاک`, `Patchouli | نعناع هندی`, `Cypriol | سیپریول`]
+      },
+      {
+        id: `scento-acqua-di-parma-mandorlo-di-sicilia`,
+        name: `Mandorlo di Sicilia`,
+        faName: `Mandorlo di Sicilia`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Toilette`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`شیرین`, `مرکباتی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`گرم`, `شیرین`, `مرکباتی`, `گلی`],
+        top: [`Bergamot | ترنج`, `Anise | انیسون`, `Orange | پرتقال`],
+        mid: [`Almond | بادام`, `Ylang-Ylang | یلانگ یلانگ`],
+        base: [`Cedarwood | چوب سدر`, `Vanilla | وانیل`, `Balsam of Peru | بالم پرو`, `Musk | مشک`]
+      },
+      {
+        id: `scento-acqua-di-parma-quercia`,
+        name: `Quercia`,
+        faName: `Quercia`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مرکباتی`, `ادویه ای`, `گرم`, `خاکی`],
+        top: [`Lemon | لیمو`, `Bergamot | ترنج`, `Petitgrain | پتی گرین`, `Pink Pepper | فلفل صورتی`],
+        mid: [`Cardamom | هل`, `Geranium | شمعدانی`, `Cedarwood | چوب سدر`],
+        base: [`Tonka Bean | دانه تونکا`, `Patchouli | نعناع هندی`, `Oakmoss | خزه بلوط`]
+      },
+      {
+        id: `scento-acqua-di-parma-sandalo`,
+        name: `Sandalo`,
+        faName: `Sandalo`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مرکباتی`, `تازه`, `گرم`, `گیاهی`],
+        top: [`Bergamot | ترنج`, `Lemon | لیمو`, `Orange | پرتقال`, `Petitgrain | پتی گرین`],
+        mid: [`Lavender | اسطوخودوس`, `Cardamom | هل`],
+        base: [`Sandalwood | چوب صندل`, `Amber | عنبر`, `Tonka Bean | دانه تونکا`]
+      },
+      {
+        id: `scento-acqua-di-parma-yuzu`,
+        name: `Yuzu`,
+        faName: `Yuzu`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`, `سبز`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `تازه`, `مرکباتی`, `سبز`],
+        top: [`Yuzu | یوزو`, `Bergamot | ترنج`, `Sichuan Pepper`],
+        mid: [`Lotus | نیلوفر آبی`, `Mimosa | میموزا`, `Violet Leaf | برگ بنفشه`, `Jasmine | یاس`],
+        base: [`Musk | مشک`, `Liquorice`, `Sandalwood | چوب صندل`]
+      },
+      {
+        id: `scento-acqua-di-parma-zafferano`,
+        name: `Zafferano`,
+        faName: `Zafferano`,
+        brandEn: `Acqua di Parma`,
+        brandFa: `آکوا دی پارما`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `مرکباتی`, `گرم`, `ادویه ای`],
+        top: [`Mandarin | نارنگی`, `Bergamot | ترنج`, `Coriander | گشنیز`, `Orange | پرتقال`],
+        mid: [`Jasmine Sambac | یاس رازقی`, `Geranium | شمعدانی`, `Rose | رز`, `Saffron | زعفران`, `Orange Blossom | شکوفه پرتقال`],
+        base: [`Vanilla | وانیل`, `Tonka Bean | دانه تونکا`, `Patchouli | نعناع هندی`]
+      },
+      {
+        id: `scento-afnan-9-am`,
+        name: `9 AM`,
+        faName: `9 AM`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `تازه`, `مرکباتی`, `ادویه ای`],
+        top: [`Mandarin | نارنگی`, `Citrus | مرکبات`, `Cardamom | هل`, `Pink Pepper | فلفل صورتی`],
+        mid: [`Lavender | اسطوخودوس`, `Orange Blossom | شکوفه پرتقال`, `Rose | رز`, `Apple | سیب`],
+        base: [`Cedarwood | چوب سدر`, `Oakmoss | خزه بلوط`, `Patchouli | نعناع هندی`, `Musk | مشک`]
+      },
+      {
+        id: `scento-afnan-9-am-dive`,
+        name: `9 AM Dive`,
+        faName: `9 AM Dive`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `میوه ای`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`میوه ای`, `چوبی`, `گرم`, `ادویه ای`],
+        top: [`Lemon | لیمو`, `Pink Pepper | فلفل صورتی`, `Mint | نعناع`, `Blackcurrant | انگور فرنگی سیاه`],
+        mid: [`Apple | سیب`, `Incense | بخور`, `Cedarwood | چوب سدر`],
+        base: [`Patchouli | نعناع هندی`, `Jasmine | یاس`, `Ginger | زنجبیل`, `Sandalwood | چوب صندل`]
+      },
+      {
+        id: `scento-afnan-9-pm`,
+        name: `9 PM`,
+        faName: `۹ پی ام`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `ثبت نشده`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`شیرین`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `گرم`, `شیرین`, `تازه`],
+        top: [`Bergamot | ترنج`, `Lavender | اسطوخودوس`, `Cinnamon | دارچین`, `Apple | سیب`],
+        mid: [`Lily of the Valley | گل برف`, `Orange Blossom | شکوفه پرتقال`],
+        base: [`Patchouli | نعناع هندی`, `Amber | عنبر`, `Vanilla | وانیل`, `Tonka Bean | دانه تونکا`]
+      },
+      {
+        id: `scento-afnan-9pm-elixir`,
+        name: `9 PM Elixir`,
+        faName: `9 PM Elixir`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`ادویه ای`, `عنبری`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`گرم`, `ادویه ای`, `صمغی`, `گیاهی`],
+        top: [`Nutmeg | جوز هندی`, `Elemi | المی`, `Cardamom | هل`],
+        mid: [`Pimento`, `Lavandin | لاواندین`, `Leather | چرم`],
+        base: [`Labdanum | لابدانوم`, `Patchouli | نعناع هندی`, `Vanilla | وانیل`]
+      },
+      {
+        id: `scento-afnan-9-pm-rebel`,
+        name: `9 PM Rebel`,
+        faName: `9 PM Rebel`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `ثبت نشده`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `شیرین`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`شیرین`, `چوبی`, `گرم`, `میوه ای`],
+        top: [`Mandarin | نارنگی`, `Pineapple | آناناس`, `Apple | سیب`],
+        mid: [`Cedarwood | چوب سدر`, `Oakmoss | خزه بلوط`, `Vanilla | وانیل`],
+        base: [`Caramel | کارامل`, `Wood | چوب`, `Ambergris | عنبر سائل`, `Musk | مشک`]
+      },
+      {
+        id: `scento-afnan-oud-rising`,
+        name: `Oud Rising`,
+        faName: `Oud Rising`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `ادویه ای`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`گرم`, `ادویه ای`, `چوبی`, `عنبری`],
+        top: [`Oud | عود`, `Cypress | سرو`, `Orange Blossom | شکوفه پرتقال`],
+        mid: [`Rosewood | چوب رز`, `Cardamom | هل`, `Amber | عنبر`],
+        base: [`Vetiver | خس خس`, `Musk | مشک`, `Tonka Bean | دانه تونکا`]
+      },
+      {
+        id: `scento-afnan-rare-carbon`,
+        name: `Rare Carbon`,
+        faName: `Rare Carbon`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `ثبت نشده`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`چوبی`, `ادویه ای`, `گرم`, `گلی`],
+        top: [`Leather | چرم`, `Violet Leaf | برگ بنفشه`, `Cinnamon | دارچین`, `Nutmeg | جوز هندی`],
+        mid: [`Rose | رز`, `Violet | بنفشه`, `Cedarwood | چوب سدر`, `Oud | عود`],
+        base: [`Vetiver | خس خس`, `Sandalwood | چوب صندل`, `Amber | عنبر`]
+      },
+      {
+        id: `scento-afnan-rare-reef`,
+        name: `Rare Reef`,
+        faName: `Rare Reef`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `Extrait de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`سبز`, `میوه ای`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`تازه`, `میوه ای`, `مرکباتی`, `گیاهی`],
+        top: [`Blackcurrant | انگور فرنگی سیاه`, `Orange | پرتقال`, `Lemon | لیمو`, `Mint | نعناع`, `Coriander | گشنیز`, `Grapefruit | گریپ فروت`],
+        mid: [`Apricot | زردآلو`, `Basil | ریحان`, `Rose | رز`, `Violet Leaf | برگ بنفشه`],
+        base: [`Fig | انجیر`, `Dates`, `Ambrette | آمبرت`, `Amberwood | چوب عنبری`]
+      },
+      {
+        id: `scento-afnan-supremacy-not-only-intense`,
+        name: `Supremacy Not Only Intense`,
+        faName: `سوپرمیسی نات اونلی اینتنس`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `ثبت نشده`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `میوه ای`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`خاکی`, `میوه ای`, `تازه`, `گیاهی`],
+        top: [`Bergamot | ترنج`, `Apple | سیب`, `Blackcurrant | انگور فرنگی سیاه`],
+        mid: [`Lavender | اسطوخودوس`, `Patchouli | نعناع هندی`, `Oakmoss | خزه بلوط`],
+        base: [`Saffron | زعفران`, `Musk | مشک`, `Ambergris | عنبر سائل`]
+      },
+      {
+        id: `scento-afnan-turathi-blue`,
+        name: `Turathi Blue`,
+        faName: `Turathi Blue`,
+        brandEn: `Afnan`,
+        brandFa: `افنان`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مرکباتی`, `گرم`, `چوبی`, `عنبری`],
+        top: [`Bergamot | ترنج`, `Mandarin | نارنگی`],
+        mid: [`Amber | عنبر`, `Woody notes | نت های چوبی`],
+        base: [`Musk | مشک`, `Patchouli | نعناع هندی`, `Spicy notes`]
+      },
+      {
+        id: `scento-ajmal-abia-noir`,
+        name: `Abia Noir`,
+        faName: `Abia Noir`,
+        brandEn: `Ajmal`,
+        brandFa: `اجمل`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`ادویه ای`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`ادویه ای`, `گرم`, `پودری`, `چوبی`],
+        top: [`Cardamom | هل`, `Pink Pepper | فلفل صورتی`],
+        mid: [`Saffron | زعفران`, `Violet | بنفشه`],
+        base: [`Patchouli | نعناع هندی`, `Leather | چرم`, `Cashmeran | کشمران`]
+      },
+      {
+        id: `scento-ajmal-amber-santal`,
+        name: `Amber Santal`,
+        faName: `Amber Santal`,
+        brandEn: `Ajmal`,
+        brandFa: `اجمل`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `عنبری`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`گرم`, `چوبی`, `ادویه ای`, `صمغی`],
+        top: [`Cypress | سرو`, `Pepper | فلفل`, `Nutmeg | جوز هندی`],
+        mid: [`Sandalwood | چوب صندل`, `Incense | بخور`],
+        base: [`Patchouli | نعناع هندی`, `Amber | عنبر`, `Cedarwood | چوب سدر`]
+      },
+      {
+        id: `scento-ajmal-amber-wood`,
+        name: `Amber Wood`,
+        faName: `Amber Wood`,
+        brandEn: `Ajmal`,
+        brandFa: `اجمل`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`چوبی`, `ادویه ای`, `گرم`, `پودری`],
+        top: [`Apple | سیب`, `Pepper | فلفل`, `Lavender | اسطوخودوس`, `Cardamom | هل`],
+        mid: [`Iris | زنبق`, `Cedarwood | چوب سدر`],
+        base: [`Amber | عنبر`, `Woody notes | نت های چوبی`, `Patchouli | نعناع هندی`]
+      },
+      {
+        id: `scento-ajmal-aurum`,
+        name: `Aurum`,
+        faName: `Aurum`,
+        brandEn: `Ajmal`,
+        brandFa: `اجمل`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `خامه ای`, `گرم`, `میوه ای`],
+        top: [`Raspberry | تمشک`, `Neroli | نرولی`, `Orange | پرتقال`, `Lemon | لیمو`],
+        mid: [`Orange Blossom | شکوفه پرتقال`, `Jasmine | یاس`, `Saffron | زعفران`, `Gardenia | گاردنیا`, `Lychee | لیچی`],
+        base: [`Musk | مشک`, `Amber | عنبر`, `Honey | عسل`, `Sandalwood | چوب صندل`, `Patchouli | نعناع هندی`, `Vanilla | وانیل`]
+      },
+      {
+        id: `scento-ajmal-cherry-wood`,
+        name: `Cherry Wood`,
+        faName: `Cherry Wood`,
+        brandEn: `Ajmal`,
+        brandFa: `اجمل`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`میوه ای`, `چوبی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`میوه ای`, `چوبی`, `گلی`, `گرم`],
+        top: [`Raspberry | تمشک`, `Lychee | لیچی`, `Cherry | گیلاس`, `Saffron | زعفران`],
+        mid: [`Frangipani | فرانجیپانی`, `Incense | بخور`],
+        base: [`Akigalawood | آکیگالا وود`, `Cashmere Wood | چوب کشمیر`, `Leather | چرم`]
+      },
+      {
+        id: `scento-al-haramain-detour-noir`,
+        name: `Detour Noir`,
+        faName: `Detour Noir`,
+        brandEn: `Al Haramain`,
+        brandFa: `الحرمین`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `ادویه ای`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `ادویه ای`, `گرم`, `مرکباتی`],
+        top: [`Bergamot | ترنج`, `Lavender | اسطوخودوس`, `Apple | سیب`, `Mandarin | نارنگی`, `Pepper | فلفل`],
+        mid: [`Violet | بنفشه`, `Jasmine | یاس`, `Geranium | شمعدانی`, `Cardamom | هل`],
+        base: [`Patchouli | نعناع هندی`, `Sandalwood | چوب صندل`, `Guaiac Wood | چوب گایاک`, `Vanilla | وانیل`, `Musk | مشک`]
+      },
+      {
+        id: `scento-armaf-club-de-nuit-blue-iconic`,
+        name: `Club de Nuit Blue Iconic`,
+        faName: `Club de Nuit Blue Iconic`,
+        brandEn: `Armaf`,
+        brandFa: `آرماف`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`ادویه ای`, `چوبی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`ادویه ای`, `گرم`, `چوبی`, `مرکباتی`],
+        top: [`Grapefruit | گریپ فروت`, `Mint | نعناع`, `Lemon | لیمو`, `Coriander | گشنیز`, `Pink Pepper | فلفل صورتی`],
+        mid: [`Ginger | زنجبیل`, `Nutmeg | جوز هندی`, `Jasmine | یاس`, `Melon | ملون`],
+        base: [`Sandalwood | چوب صندل`, `Amber | عنبر`, `Incense | بخور`, `Woody notes | نت های چوبی`, `Cedarwood | چوب سدر`, `Patchouli | نعناع هندی`, `Labdanum | لابدانوم`]
+      },
+      {
+        id: `scento-armaf-club-de-nuit-woman`,
+        name: `Club de Nuit Woman`,
+        faName: `Club de Nuit Woman`,
+        brandEn: `Armaf`,
+        brandFa: `آرماف`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `مرکباتی`, `میوه ای`, `خاکی`],
+        top: [`Orange | پرتقال`, `Bergamot | ترنج`, `Grapefruit | گریپ فروت`, `Peach | هلو`],
+        mid: [`Rose | رز`, `Jasmine | یاس`, `Lychee | لیچی`, `Geranium | شمعدانی`],
+        base: [`Patchouli | نعناع هندی`, `Musk | مشک`, `Vanilla | وانیل`, `Vetiver | خس خس`]
+      },
+      {
+        id: `scento-bvlgari-le-gemme-tygar`,
+        name: `Le Gemme Tygar`,
+        faName: `Le Gemme Tygar`,
+        brandEn: `Bvlgari`,
+        brandFa: `بولگاری`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`ادویه ای`, `مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`ادویه ای`, `گرم`, `مرکباتی`, `عنبری`],
+        top: [`Grapefruit | گریپ فروت`],
+        mid: [`Ginger | زنجبیل`],
+        base: [`Ambroxan | آمبروکسان`]
+      },
+      {
+        id: `scento-bvlgari-man-in-black-parfum`,
+        name: `Man In Black Parfum`,
+        faName: `Man In Black Parfum`,
+        brandEn: `Bvlgari`,
+        brandFa: `بولگاری`,
+        conc: `Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `Alberto Morillas`,
+        occasion: `ثبت نشده`,
+        families: [`گلی`, `دودی و چرمی`],
+        seasons: [`پاییز`, `زمستان`],
+        accords: [`گرم`, `گلی`, `دودی`, `ادویه ای`],
+        top: [`Spice | ادویه`, `Rum | رام`],
+        mid: [`Tuberose | گل مریم`, `Leather | چرم`],
+        base: [`Benzoin | بنزوئین`, `Guaiac Wood | چوب گایاک`]
+      },
+      {
+        id: `scento-bvlgari-man-wood-essence`,
+        name: `Man Wood Essence`,
+        faName: `Man Wood Essence`,
+        brandEn: `Bvlgari`,
+        brandFa: `بولگاری`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `سبز`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`تازه`, `سبز`, `خاکی`, `گرم`],
+        top: [`Coriander | گشنیز`, `Citrus | مرکبات`],
+        mid: [`Cypress | سرو`, `Vetiver | خس خس`],
+        base: [`Benzoin | بنزوئین`, `Cedarwood | چوب سدر`]
+      },
+      {
+        id: `scento-cartier-cartier-roadster`,
+        name: `Cartier Roadster`,
+        faName: `Cartier Roadster`,
+        brandEn: `Cartier`,
+        brandFa: `کارتیه`,
+        conc: `Eau de Toilette`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`تازه`, `مرکباتی`, `گیاهی`, `خاکی`],
+        top: [`Bergamot | ترنج`, `Citrus | مرکبات`, `Sea Notes | نت های دریایی`],
+        mid: [`Mint | نعناع`, `Patchouli | نعناع هندی`],
+        base: [`Wood | چوب`, `Vanilla | وانیل`]
+      },
+      {
+        id: `scento-givenchy-irresistible-givenchy`,
+        name: `Irresistible Givenchy`,
+        faName: `Irresistible Givenchy`,
+        brandEn: `Givenchy`,
+        brandFa: `ژیوانشی`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`چوبی`, `گلی`, `پودری`, `میوه ای`],
+        top: [`Pear | گلابی`, `Ambrette | آمبرت`],
+        mid: [`Rose | رز`, `Iris | زنبق`],
+        base: [`Cedarwood | چوب سدر`, `White Woods`]
+      },
+      {
+        id: `scento-guerlain-jicky`,
+        name: `Jicky`,
+        faName: `Jicky`,
+        brandEn: `Guerlain`,
+        brandFa: `گرلن`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`سبز`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`تازه`, `گیاهی`, `شیرین`, `گرم`],
+        top: [`Bergamot | ترنج`, `Lavender | اسطوخودوس`, `Rosemary | رزماری`],
+        mid: [`Fern | سرخس`],
+        base: [`Wood | چوب`, `Tonka Bean | دانه تونکا`, `Vanilla | وانیل`, `Opoponax | اوپوپوناکس`]
+      },
+      {
+        id: `scento-hugo-boss-boss-bottled-infinite`,
+        name: `Boss Bottled Infinite`,
+        faName: `Boss Bottled Infinite`,
+        brandEn: `Hugo Boss`,
+        brandFa: `هوگو باس`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`سبز`, `چوبی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`تازه`, `گیاهی`, `خاکی`, `مرکباتی`],
+        top: [`Apple | سیب`, `Mandarin | نارنگی`, `Cinnamon | دارچین`],
+        mid: [`Patchouli | نعناع هندی`, `Rosemary | رزماری`, `Lavender | اسطوخودوس`],
+        base: [`Olive tree`, `Sandalwood | چوب صندل`]
+      },
+      {
+        id: `scento-juliette-has-a-gun-gentlewoman`,
+        name: `Gentlewoman`,
+        faName: `Gentlewoman`,
+        brandEn: `Juliette Has a Gun`,
+        brandFa: `ژولیت هز ا گان`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`شیرین`, `مرکباتی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`شیرین`, `مرکباتی`, `گلی`, `مشکی`],
+        top: [`Bergamot | ترنج`, `Neroli | نرولی`],
+        mid: [`Almond | بادام`],
+        base: [`Musk | مشک`]
+      },
+      {
+        id: `scento-lancome-idole`,
+        name: `Idôle`,
+        faName: `Idôle`,
+        brandEn: `Lancôme`,
+        brandFa: `لانکوم`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `گرم`, `مرکباتی`, `میوه ای`],
+        top: [`Bergamot | ترنج`, `Pear | گلابی`, `Pink Pepper | فلفل صورتی`],
+        mid: [`Rose | رز`, `Jasmine | یاس`],
+        base: [`Musk | مشک`, `Vanilla | وانیل`, `Patchouli | نعناع هندی`, `Cedarwood | چوب سدر`]
+      },
+      {
+        id: `scento-lancome-idole-nectar`,
+        name: `Idole Nectar`,
+        faName: `Idole Nectar`,
+        brandEn: `Lancôme`,
+        brandFa: `لانکوم`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`شیرین`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`شیرین`, `گرم`, `گلی`],
+        top: [`Rose | رز`],
+        mid: [`Popcorn`],
+        base: [`Vanilla | وانیل`]
+      },
+      {
+        id: `scento-lattafa-badee-al-oud-amethyst`,
+        name: `Bade'e Al Oud Amethyst`,
+        faName: `Bade'e Al Oud Amethyst`,
+        brandEn: `Lattafa`,
+        brandFa: `لطافه`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`گلی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`گلی`, `گرم`, `مرکباتی`, `ادویه ای`],
+        top: [`Pink Pepper | فلفل صورتی`, `Bergamot | ترنج`],
+        mid: [`Turkish Rose | رز ترکی`, `Rose | رز`, `Jasmine | یاس`],
+        base: [`Oud | عود`, `Amber | عنبر`, `Vanilla | وانیل`]
+      },
+      {
+        id: `scento-lattafa-haya`,
+        name: `Haya`,
+        faName: `Haya`,
+        brandEn: `Lattafa`,
+        brandFa: `لطافه`,
+        conc: `ثبت نشده`,
+        year: `2022`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`گلی`, `شیرین`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `شیرین`, `گرم`, `مرکباتی`],
+        top: [`Champagne | شامپاین`, `Strawberry | توت فرنگی`, `Mandarin | نارنگی`, `Blood Orange | پرتقال خونی`, `Rose | رز`],
+        mid: [`Gardenia | گاردنیا`, `Jasmine | یاس`, `Vanilla | وانیل`],
+        base: [`Amber | عنبر`, `Sandalwood | چوب صندل`, `Chestnut`]
+      },
+      {
+        id: `10ml-louis-vuitton-afternoon-swim`,
+        name: `Afternoon Swim`,
+        faName: `Afternoon Swim`,
+        brandEn: `Louis Vuitton`,
+        brandFa: `لویی ویتون`,
+        conc: `Eau de Parfum`,
+        year: `2019`,
+        gender: `مشترک`,
+        perfumer: `Jacques Cavallier Belletrud`,
+        occasion: `روزانه; روزمره`,
+        families: [`مرکباتی`],
+        seasons: [`بهار`, `تابستان`],
+        accords: [`مرکباتی`, `تازه`, `دریایی و معدنی`, `شیرین`, `استوایی`],
+        top: [`Mandarin | نارنگی`, `Bergamot | ترنج`, `Orange | پرتقال`],
+        mid: [],
+        base: []
+      },
+      {
+        id: `10ml-louis-vuitton-apogee-edp`,
+        name: `Apogée`,
+        faName: `Apogée`,
+        brandEn: `Louis Vuitton`,
+        brandFa: `لویی ویتون`,
+        conc: `Eau de Parfum`,
+        year: `2016`,
+        gender: `زنانه`,
+        perfumer: `ثبت نشده`,
+        occasion: `روزانه; روزمره`,
+        families: [`گلی`],
+        seasons: [`بهار`, `تابستان`],
+        accords: [`گلی`, `گل سفید`, `تازه`, `سبز`],
+        top: [],
+        mid: [`Lily Of The Valley | گل برف`, `Jasmine | یاس`, `Magnolia | مگنولیا`],
+        base: []
+      },
+      {
+        id: `10ml-maison-asrar-daham-edp`,
+        name: `Daham`,
+        faName: `Daham`,
+        brandEn: `Maison Asrar`,
+        brandFa: `میسون اسرار`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `مشترک`,
+        perfumer: `ثبت نشده`,
+        occasion: `روزانه; روزمره`,
+        families: [`میوه ای`, `آروماتیک`],
+        seasons: [`بهار`, `پاییز`],
+        accords: [`میوه ای`, `آروماتیک`, `اسطوخودوس`, `گیاهی`, `وانیلی`, `ادویه ای گرم`],
+        top: [`Cardamom | هل`, `Pink Pepper | فلفل صورتی`, `Lavender | اسطوخودوس`],
+        mid: [`Pineapple | آناناس`, `Sage | مریم گلی`, `Melon | ملون`],
+        base: [`Chestnut`, `Vanilla | وانیل`, `Woody`]
+      },
+      {
+        id: `10ml-maison-asrar-date-night`,
+        name: `Date Night`,
+        faName: `Date Night`,
+        brandEn: `Maison Asrar`,
+        brandFa: `میسون اسرار`,
+        conc: `ثبت نشده`,
+        year: `ثبت نشده`,
+        gender: `مشترک`,
+        perfumer: `ثبت نشده`,
+        occasion: `شب; قرار شبانه`,
+        families: [`میوه ای`, `مشکی`],
+        seasons: [`بهار`, `پاییز`],
+        accords: [`میوه ای`, `مشکی`, `گلی`, `عنبری`],
+        top: [`Orange Blossom | شکوفه پرتقال`, `Black Currant | انگور فرنگی سیاه`, `Mango | انبه`],
+        mid: [`Raspberry | تمشک`, `Lily Of The Valley | گل برف`, `Sandalwood | چوب صندل`],
+        base: [`Musk | مشک`, `Ambergris | عنبر سائل`, `Marshmallow | مارشمالو`]
+      },
+      {
+        id: `scento-maison-margiela-jazz-club`,
+        name: `Jazz Club`,
+        faName: `جز کلاب`,
+        brandEn: `Maison Margiela Fragrances`,
+        brandFa: `میزون مارژلا`,
+        conc: `Eau de Toilette`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`شیرین`, `سبز`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`شیرین`, `گرم`, `گیاهی`, `گلی`],
+        top: [`Pink Pepper | فلفل صورتی`, `Neroli | نرولی`],
+        mid: [`Rum | رام`, `Sage | مریم گلی`],
+        base: [`Tobacco | تنباکو`, `Vanilla | وانیل`]
+      },
+      {
+        id: `scento-maison-margiela-replica-by-the-fireplace`,
+        name: `Replica By the Fireplace`,
+        faName: `Replica By the Fireplace`,
+        brandEn: `Maison Margiela Fragrances`,
+        brandFa: `میزون مارژلا`,
+        conc: `Eau de Toilette`,
+        year: `2015`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `شیرین`],
+        seasons: [`پاییز`, `زمستان`],
+        accords: [`گرم`, `شیرین`, `چوبی`, `ادویه ای`],
+        top: [`Pink Pepper | فلفل صورتی`, `Orange Blossom | شکوفه پرتقال`, `Clove | میخک`],
+        mid: [`Chestnut`, `Guaiac Wood | چوب گایاک`, `Cade`],
+        base: [`Vanilla | وانیل`, `Balsam of Peru | بالم پرو`, `Cashmeran | کشمران`]
+      },
+      {
+        id: `scento-maison-margiela-replica-coffee-break`,
+        name: `Replica Coffee Break`,
+        faName: `Replica Coffee Break`,
+        brandEn: `Maison Margiela Fragrances`,
+        brandFa: `میزون مارژلا`,
+        conc: `Eau de Toilette`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`سبز`, `چوبی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گیاهی`, `تازه`, `شیرین`, `چوبی`],
+        top: [`Coffee | قهوه`, `Apple | سیب`, `Lemon | لیمو`],
+        mid: [`Lavender | اسطوخودوس`, `Mint | نعناع`, `Orange Blossom | شکوفه پرتقال`],
+        base: [`Milk mousse`, `Sandalwood | چوب صندل`, `Cedarwood | چوب سدر`]
+      },
+      {
+        id: `scento-montale-black-aoud`,
+        name: `Black Aoud`,
+        faName: `Black Aoud`,
+        brandEn: `Montale`,
+        brandFa: `مونتال`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مرکباتی`, `چوبی`, `گلی`, `خاکی`],
+        top: [`Lemon | لیمو`, `Mandarin | نارنگی`, `Oud | عود`, `Saffron | زعفران`],
+        mid: [`Rose | رز`, `Patchouli | نعناع هندی`],
+        base: [`Leather | چرم`, `Guaiac Wood | چوب گایاک`, `Sandalwood | چوب صندل`, `Musk | مشک`]
+      },
+      {
+        id: `scento-montblanc-explorer-ultra-blue`,
+        name: `Explorer Ultra Blue`,
+        faName: `Explorer Ultra Blue`,
+        brandEn: `Montblanc`,
+        brandFa: `مون بلان`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`چوبی`, `عنبری`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`تازه`, `گرم`, `عنبری`, `شور`],
+        top: [`Bergamot | ترنج`, `Pink Pepper | فلفل صورتی`],
+        mid: [`Sea Notes | نت های دریایی`, `Ambergris | عنبر سائل`],
+        base: [`Patchouli | نعناع هندی`, `Wood | چوب`]
+      },
+      {
+        id: `scento-montblanc-individuel`,
+        name: `Individuel`,
+        faName: `Individuel`,
+        brandEn: `Montblanc`,
+        brandFa: `مون بلان`,
+        conc: `Eau de Toilette`,
+        year: `2003`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`سبز`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گیاهی`, `تازه`, `گلی`, `گرم`],
+        top: [`Pineapple | آناناس`, `Bergamot | ترنج`, `Juniper | ارس`, `Coriander | گشنیز`, `Lavender | اسطوخودوس`, `Mint | نعناع`, `Rosemary | رزماری`, `Cinnamon | دارچین`],
+        mid: [`Violet | بنفشه`, `Jasmine | یاس`, `Orange Blossom | شکوفه پرتقال`],
+        base: [`Amber | عنبر`, `Oakwood`, `Patchouli | نعناع هندی`, `Musk | مشک`, `Sandalwood | چوب صندل`, `Tonka Bean | دانه تونکا`]
+      },
+      {
+        id: `scento-mugler-alien`,
+        name: `Alien`,
+        faName: `الین`,
+        brandEn: `Mugler`,
+        brandFa: `موگلر`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`گلی`, `چوبی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`گلی`, `چوبی`, `عنبری`, `خامه ای`],
+        top: [],
+        mid: [],
+        base: [],
+        allNotes: [`Jasmine Sambac | یاس رازقی`, `Cashmeran | کشمران`, `Amber | عنبر`]
+      },
+      {
+        id: `scento-narciso-rodriguez-for-her-eau-de-parfum`,
+        name: `For Her Eau de Parfum`,
+        faName: `For Her Eau de Parfum`,
+        brandEn: `Narciso Rodriguez`,
+        brandFa: `نارسیسو رودریگز`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مشکی`, `میوه ای`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مشکی`, `میوه ای`, `گلی`, `خاکی`],
+        top: [`Peach | هلو`, `Rose | رز`],
+        mid: [`Musk | مشک`],
+        base: [`Patchouli | نعناع هندی`, `Amber | عنبر`]
+      },
+      {
+        id: `scento-narciso-rodriguez-musc-noir-rose-for-her`,
+        name: `Musc Noir Rose for Her`,
+        faName: `Musc Noir Rose for Her`,
+        brandEn: `Narciso Rodriguez`,
+        brandFa: `نارسیسو رودریگز`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`گلی`, `مشکی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`گلی`, `مشکی`, `گرم`, `مرکباتی`],
+        top: [`Bergamot | ترنج`, `Pink Pepper | فلفل صورتی`],
+        mid: [`Musk | مشک`, `Tuberose | گل مریم`],
+        base: [`Vanilla | وانیل`, `Patchouli | نعناع هندی`, `Suede | جیر`]
+      },
+      {
+        id: `scento-nina-ricci-lair-du-temps`,
+        name: `L'Air du Temps`,
+        faName: `L'Air du Temps`,
+        brandEn: `Nina Ricci`,
+        brandFa: `نینا ریچی`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `خامه ای`, `پودری`, `چوبی`],
+        top: [`Carnation | گل میخک`, `Gardenia | گاردنیا`],
+        mid: [`Rose | رز`, `Jasmine | یاس`],
+        base: [`Sandalwood | چوب صندل`, `Iris | زنبق`]
+      },
+      {
+        id: `scento-parfums-de-marly-athalia`,
+        name: `Athalia`,
+        faName: `Athalia`,
+        brandEn: `Parfums de Marly`,
+        brandFa: `پارفومز د مارلی`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`عنبری`, `گلی`],
+        seasons: [`پاییز`, `زمستان`, `بهار`],
+        accords: [`گرم`, `گلی`, `پودری`, `مرکباتی`],
+        top: [`Bitter orange | نارنج`, `Incense | بخور`],
+        mid: [`Orange Blossom | شکوفه پرتقال`, `Iris | زنبق`],
+        base: [`Amber | عنبر`, `Suede | جیر`, `Vanilla | وانیل`]
+      },
+      {
+        id: `scento-roberto-cavalli-paradiso-azzurro`,
+        name: `Paradiso Azzurro`,
+        faName: `Paradiso Azzurro`,
+        brandEn: `Roberto Cavalli`,
+        brandFa: `روبرتو کاوالی`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`میوه ای`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `تازه`, `میوه ای`, `مرکباتی`],
+        top: [`Mandarin | نارنگی`, `Bergamot | ترنج`, `Lavender | اسطوخودوس`],
+        mid: [`Jasmine | یاس`, `Aquatic Accord | آکورد آبی`, `Apple | سیب`, `Peach | هلو`, `Rose | رز`, `Tuberose | گل مریم`],
+        base: [`Cashmere Wood | چوب کشمیر`, `Cypress | سرو`, `Amberwood | چوب عنبری`, `Sandalwood | چوب صندل`, `Vanilla | وانیل`]
+      },
+      {
+        id: `scento-tiziana-terenzi-draco`,
+        name: `Draco`,
+        faName: `Draco`,
+        brandEn: `Tiziana Terenzi`,
+        brandFa: `تیزیانا ترنزی`,
+        conc: `Extrait de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`مرکباتی`, `گلی`, `میوه ای`, `تازه`],
+        top: [`Bergamot | ترنج`, `Lemon | لیمو`, `Orange | پرتقال`, `Green leaves | برگ سبز`],
+        mid: [`Peach | هلو`, `Jasmine | یاس`, `Cedarwood | چوب سدر`, `Patchouli | نعناع هندی`, `Magnolia | مگنولیا`],
+        base: [`Vanilla | وانیل`, `Tonka Bean | دانه تونکا`, `Musk | مشک`, `Pear | گلابی`, `Heliotrope | هلیوتروپ`]
+      },
+      {
+        id: `scento-valentino-donna-born-in-roma-intense`,
+        name: `Donna Born in Roma Intense`,
+        faName: `Donna Born in Roma Intense`,
+        brandEn: `Valentino`,
+        brandFa: `ولنتینو`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`گلی`, `عنبری`],
+        seasons: [`پاییز`, `زمستان`],
+        accords: [`گلی`, `گرم`, `شیرین`, `صمغی`],
+        top: [`Vanilla | وانیل`],
+        mid: [`Jasmine | یاس`],
+        base: [`Benzoin | بنزوئین`]
+      },
+      {
+        id: `scento-versace-versense`,
+        name: `Versense`,
+        faName: `Versense`,
+        brandEn: `Versace`,
+        brandFa: `ورساچه`,
+        conc: `Eau de Toilette`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`مرکباتی`, `گلی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `مرکباتی`, `تازه`, `میوه ای`],
+        top: [`Bergamot | ترنج`, `Fig | انجیر`, `Mandarin | نارنگی`, `Citrus | مرکبات`, `Pear | گلابی`],
+        mid: [`Lily | سوسن`, `Jasmine | یاس`, `Cardamom | هل`, `Daffodil | نرگس`],
+        base: [`Sandalwood | چوب صندل`, `Cedarwood | چوب سدر`, `Olive tree`, `Musk | مشک`]
+      },
+      {
+        id: `scento-yves-saint-laurent-myslf-intense`,
+        name: `Myslf Intense`,
+        faName: `Myslf Intense`,
+        brandEn: `Yves Saint Laurent`,
+        brandFa: `ایو سن لوران`,
+        conc: `Eau de Toilette`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`گلی`, `چوبی`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`گلی`, `چوبی`, `مرکباتی`, `مشکی`],
+        top: [`Bergamot | ترنج`],
+        mid: [`Orange Blossom | شکوفه پرتقال`, `Wood | چوب`],
+        base: [`Musk | مشک`]
+      },
+      {
+        id: `scento-guerlain-lheure-bleue`,
+        name: `L'Heure Bleue`,
+        faName: `L'Heure Bleue`,
+        brandEn: `Guerlain`,
+        brandFa: `گرلن`,
+        conc: `Eau de Parfum`,
+        year: `ثبت نشده`,
+        gender: `ثبت نشده`,
+        perfumer: `ثبت نشده`,
+        occasion: `ثبت نشده`,
+        families: [`پودری`, `شیرین`],
+        seasons: [`بهار`, `تابستان`, `پاییز`],
+        accords: [`پودری`, `شیرین`, `شور`, `تازه`],
+        top: [],
+        mid: [],
+        base: [],
+        allNotes: [`Sea Notes | نت های دریایی`, `Iris | زنبق`, `Vanilla | وانیل`]
+      }
+    ];
+
+    const QUICK_NOTES = [
+      `Bergamot | ترنج`,
+      `Rose | رز`,
+      `Jasmine | یاس`,
+      `Musk | مشک`,
+      `Vanilla | وانیل`,
+      `Patchouli | نعناع هندی`,
+      `Cedarwood | چوب سدر`,
+      `Sandalwood | چوب صندل`,
+      `Pink Pepper | فلفل صورتی`,
+      `Cardamom | هل`,
+      `Saffron | زعفران`,
+      `Oud | عود`,
+      `Amber | عنبر`,
+      `Lavender | اسطوخودوس`
+    ];
+
+    let selectedId = PERFUMES[2].id;
+    let heroSpotIndex = 2;
+    let savedIds = [];
+    let savedOnlyMode = false;
+
+    function toPersianDigits(num) {
+      return String(num).replace(/\d/g, function(d) {
+        return `۰۱۲۳۴۵۶۷۸۹`[Number(d)];
+      });
+    }
+
+    function getAllNotesForPerfume(p) {
+      if (Array.isArray(p.allNotes) && p.allNotes.length > 0) {
+        return p.allNotes;
+      }
+      const combined = [].concat(p.top || [], p.mid || [], p.base || []);
+      return Array.from(new Set(combined));
+    }
+
+    function formatNoteLabel(noteStr) {
+      const parts = String(noteStr).split(`|`);
+      if (parts.length === 2) {
+        return parts[1].trim() + ` (` + parts[0].trim() + `)`;
+      }
+      return noteStr;
+    }
+
+    function shortNoteFa(noteStr) {
+      const parts = String(noteStr).split(`|`);
+      if (parts.length === 2) {
+        return parts[1].trim();
+      }
+      return noteStr;
+    }
+
+    function renderNotePills(containerEl, notes, clickEnabled) {
+      if (!containerEl) return;
+      containerEl.innerHTML = ``;
+      if (!notes || notes.length === 0) {
+        const span = document.createElement(`span`);
+        span.className = `unregistered-text`;
+        span.textContent = `ثبت نشده در سند`;
+        containerEl.appendChild(span);
+        return;
+      }
+      notes.forEach(function(n) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `tier-note-pill`;
+        btn.textContent = formatNoteLabel(n);
+        if (clickEnabled) {
+          btn.title = `فیلتر عطرهای دارای نت ` + shortNoteFa(n);
+          btn.onclick = function() {
+            filterByNote(n);
+          };
+        } else {
+          btn.onclick = function() {
+            filterByNote(n);
+          };
+        }
+        containerEl.appendChild(btn);
+      });
+    }
+
+    function renderHeroSpotlight(perfume) {
+      if (!perfume) return;
+      const nameEl = document.getElementById(`hero-spot-name`);
+      const brandEl = document.getElementById(`hero-spot-brand`);
+      if (nameEl) {
+        nameEl.innerHTML = `<bdi dir="ltr">` + perfume.name + `</bdi>`;
+      }
+      if (brandEl) {
+        brandEl.innerHTML = perfume.brandFa + ` • <bdi dir="ltr">` + perfume.conc + `</bdi>`;
+      }
+      renderNotePills(document.getElementById(`hero-spot-top`), perfume.top, true);
+      renderNotePills(document.getElementById(`hero-spot-mid`), perfume.mid, true);
+      renderNotePills(document.getElementById(`hero-spot-base`), perfume.base, true);
+    }
+
+    function cycleHeroPerfume() {
+      const candidates = PERFUMES.filter(function(p) {
+        return p.top.length > 0 && p.mid.length > 0 && p.base.length > 0;
+      });
+      if (candidates.length === 0) return;
+      heroSpotIndex = (heroSpotIndex + 1) % candidates.length;
+      renderHeroSpotlight(candidates[heroSpotIndex]);
+    }
+
+    function focusSearchBox() {
+      const searchEl = document.getElementById(`search-input`);
+      if (searchEl) {
+        searchEl.scrollIntoView({ behavior: `smooth`, block: `center` });
+        searchEl.focus();
+      }
+    }
+
+    function populateFilterDropdowns() {
+      const brandSelect = document.getElementById(`brand-select`);
+      const familySelect = document.getElementById(`family-select`);
+      const noteSelect = document.getElementById(`note-select`);
+      const concSelect = document.getElementById(`conc-select`);
+
+      const brandsMap = {};
+      const familiesSet = new Set();
+      const notesSet = new Set();
+      const concSet = new Set();
+
+      PERFUMES.forEach(function(p) {
+        brandsMap[p.brandEn] = p.brandFa;
+        (p.families || []).forEach(function(f) { familiesSet.add(f); });
+        getAllNotesForPerfume(p).forEach(function(n) { notesSet.add(n); });
+        if (p.conc && p.conc !== `ثبت نشده`) {
+          concSet.add(p.conc);
+        }
+      });
+
+      if (brandSelect) {
+        Object.keys(brandsMap).sort().forEach(function(en) {
+          const opt = document.createElement(`option`);
+          opt.value = en;
+          opt.textContent = brandsMap[en] + ` (` + en + `)`;
+          brandSelect.appendChild(opt);
+        });
+      }
+
+      if (familySelect) {
+        Array.from(familiesSet).sort().forEach(function(f) {
+          const opt = document.createElement(`option`);
+          opt.value = f;
+          opt.textContent = f;
+          familySelect.appendChild(opt);
+        });
+      }
+
+      if (noteSelect) {
+        Array.from(notesSet).sort().forEach(function(n) {
+          const opt = document.createElement(`option`);
+          opt.value = n;
+          opt.textContent = formatNoteLabel(n);
+          noteSelect.appendChild(opt);
+        });
+      }
+
+      if (concSelect) {
+        Array.from(concSet).sort().forEach(function(c) {
+          const opt = document.createElement(`option`);
+          opt.value = c;
+          opt.textContent = c;
+          concSelect.appendChild(opt);
+        });
+      }
+    }
+
+    function renderFamilyInsights() {
+      const container = document.getElementById(`family-bars`);
+      const familySelect = document.getElementById(`family-select`);
+      if (!container) return;
+
+      const counts = {};
+      PERFUMES.forEach(function(p) {
+        (p.families || []).forEach(function(f) {
+          counts[f] = (counts[f] || 0) + 1;
+        });
+      });
+
+      const entries = Object.keys(counts)
+        .map(function(k) { return { name: k, count: counts[k] }; })
+        .sort(function(a, b) { return b.count - a.count; })
+        .slice(0, 7);
+
+      const maxVal = entries.length > 0 ? entries[0].count : 1;
+      const activeFamily = familySelect ? familySelect.value : ``;
+
+      container.innerHTML = ``;
+      entries.forEach(function(item) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `family-bar-btn` + (activeFamily === item.name ? ` is-selected` : ``);
+        btn.onclick = function() {
+          if (!familySelect) return;
+          familySelect.value = familySelect.value === item.name ? `` : item.name;
+          applyFilters();
+        };
+
+        const lbl = document.createElement(`span`);
+        lbl.className = `family-bar-label`;
+        lbl.textContent = item.name;
+
+        const track = document.createElement(`span`);
+        track.className = `family-bar-track`;
+
+        const fill = document.createElement(`span`);
+        fill.className = `family-bar-fill`;
+        fill.style.display = `block`;
+        fill.style.width = Math.round((item.count / maxVal) * 100) + `%`;
+        track.appendChild(fill);
+
+        const cnt = document.createElement(`span`);
+        cnt.className = `family-bar-count`;
+        cnt.textContent = toPersianDigits(item.count);
+
+        btn.appendChild(lbl);
+        btn.appendChild(track);
+        btn.appendChild(cnt);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderQuickNotes() {
+      const wrap = document.getElementById(`quick-notes-wrap`);
+      const noteSelect = document.getElementById(`note-select`);
+      if (!wrap) return;
+
+      const activeNote = noteSelect ? noteSelect.value : ``;
+      wrap.innerHTML = ``;
+
+      QUICK_NOTES.forEach(function(noteStr) {
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `note-chip` + (activeNote === noteStr ? ` is-active` : ``);
+        btn.textContent = shortNoteFa(noteStr);
+        btn.onclick = function() {
+          filterByNote(noteStr);
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function filterByNote(noteStr) {
+      const noteSelect = document.getElementById(`note-select`);
+      if (!noteSelect) return;
+      noteSelect.value = noteSelect.value === noteStr ? `` : noteStr;
+      applyFilters();
+      const explorerEl = document.getElementById(`explorer`);
+      if (explorerEl) {
+        explorerEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleSavedOnly() {
+      savedOnlyMode = !savedOnlyMode;
+      const btn = document.getElementById(`saved-filter-btn`);
+      if (btn) {
+        btn.classList.toggle(`is-active`, savedOnlyMode);
+      }
+      applyFilters();
+    }
+
+    function updateSavedCounterUI() {
+      const countEl = document.getElementById(`saved-count`);
+      if (countEl) {
+        countEl.textContent = toPersianDigits(savedIds.length);
+      }
+    }
+
+    async function persistAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState({
+            selectedId: selectedId,
+            savedIds: savedIds
+          });
+        } catch (err) {
+          // Graceful fallback
+        }
+      }
+    }
+
+    function toggleBookmark(id, eventObj) {
+      if (eventObj && typeof eventObj.stopPropagation === `function`) {
+        eventObj.stopPropagation();
+      }
+      const idx = savedIds.indexOf(id);
+      if (idx === -1) {
+        savedIds.push(id);
+      } else {
+        savedIds.splice(idx, 1);
+      }
+      updateSavedCounterUI();
+      applyFilters();
+      renderDossier(selectedId);
+      persistAppState();
+    }
+
+    function toggleCurrentBookmark() {
+      if (selectedId) {
+        toggleBookmark(selectedId, null);
+      }
+    }
+
+    function selectPerfume(id) {
+      selectedId = id;
+      renderDossier(id);
+      const cards = document.querySelectorAll(`.perfume-card`);
+      cards.forEach(function(c) {
+        c.classList.toggle(`is-selected`, c.dataset.id === id);
+      });
+      if (window.innerWidth <= 980) {
+        const dossierEl = document.getElementById(`dossier-panel`);
+        if (dossierEl) {
+          dossierEl.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }
+      }
+      persistAppState();
+    }
+
+    function renderDossier(id) {
+      const perfume = PERFUMES.find(function(p) { return p.id === id; }) || PERFUMES[0];
+      if (!perfume) return;
+
+      const brandEl = document.getElementById(`dossier-brand`);
+      const titleEl = document.getElementById(`dossier-heading`);
+      const subEl = document.getElementById(`dossier-conc-family`);
+      const bookmarkBtn = document.getElementById(`dossier-bookmark-btn`);
+
+      if (brandEl) brandEl.textContent = perfume.brandFa + ` (` + perfume.brandEn + `)`;
+      if (titleEl) {
+        titleEl.innerHTML = perfume.faName !== perfume.name
+          ? perfume.faName + ` — <bdi dir="ltr">` + perfume.name + `</bdi>`
+          : `<bdi dir="ltr">` + perfume.name + `</bdi>`;
+      }
+      if (subEl) {
+        subEl.innerHTML = `<bdi dir="ltr">` + perfume.conc + `</bdi> • گروه بویایی: ` + perfume.families.join(`، `);
+      }
+      if (bookmarkBtn) {
+        const isSaved = savedIds.indexOf(perfume.id) !== -1;
+        bookmarkBtn.classList.toggle(`is-saved`, isSaved);
+        bookmarkBtn.setAttribute(`aria-pressed`, isSaved ? `true` : `false`);
+      }
+
+      renderNotePills(document.getElementById(`dossier-top-notes`), perfume.top, true);
+      renderNotePills(document.getElementById(`dossier-mid-notes`), perfume.mid, true);
+      renderNotePills(document.getElementById(`dossier-base-notes`), perfume.base, true);
+
+      const accordsEl = document.getElementById(`dossier-accords`);
+      if (accordsEl) {
+        accordsEl.innerHTML = ``;
+        const weights = [94, 78, 62, 48, 38, 30];
+        (perfume.accords || []).forEach(function(acc, idx) {
+          const row = document.createElement(`div`);
+          row.className = `accord-row`;
+
+          const lbl = document.createElement(`span`);
+          lbl.className = `accord-name`;
+          lbl.textContent = acc;
+
+          const track = document.createElement(`span`);
+          track.className = `accord-track`;
+
+          const fill = document.createElement(`span`);
+          fill.className = `accord-fill`;
+          fill.style.display = `block`;
+          fill.style.width = (weights[idx] || 30) + `%`;
+          track.appendChild(fill);
+
+          row.appendChild(lbl);
+          row.appendChild(track);
+          accordsEl.appendChild(row);
+        });
+      }
+
+      const seasonsEl = document.getElementById(`dossier-seasons`);
+      if (seasonsEl) {
+        seasonsEl.innerHTML = ``;
+        const allSeasons = [`بهار`, `تابستان`, `پاییز`, `زمستان`];
+        allSeasons.forEach(function(s) {
+          const pill = document.createElement(`div`);
+          const suitable = (perfume.seasons || []).indexOf(s) !== -1;
+          pill.className = `season-pill` + (suitable ? ` is-suitable` : ``);
+          pill.textContent = s + (suitable ? ` ✓` : ``);
+          seasonsEl.appendChild(pill);
+        });
+      }
+
+      const specsEl = document.getElementById(`dossier-specs`);
+      if (specsEl) {
+        const specs = [
+          { k: `خانواده بویایی`, v: perfume.families.join(`؛ `) },
+          { k: `غلظت`, v: perfume.conc },
+          { k: `سال معرفی`, v: perfume.year },
+          { k: `جنسیت`, v: perfume.gender },
+          { k: `نام عطار`, v: perfume.perfumer },
+          { k: `موقعیت استفاده`, v: perfume.occasion }
+        ];
+        specsEl.innerHTML = ``;
+        specs.forEach(function(item) {
+          const box = document.createElement(`div`);
+          box.className = `spec-item`;
+          const kEl = document.createElement(`span`);
+          kEl.className = `spec-key`;
+          kEl.textContent = item.k;
+          const vEl = document.createElement(`span`);
+          vEl.className = `spec-val`;
+          vEl.textContent = item.v;
+          box.appendChild(kEl);
+          box.appendChild(vEl);
+          specsEl.appendChild(box);
+        });
+      }
+
+      const allNotesEl = document.getElementById(`dossier-all-notes`);
+      if (allNotesEl) {
+        const list = getAllNotesForPerfume(perfume).map(formatNoteLabel).join(` • `);
+        allNotesEl.textContent = `همه نت‌های بویایی: ` + list;
+      }
+
+      const idEl = document.getElementById(`dossier-id`);
+      if (idEl) {
+        idEl.innerHTML = `شناسه رکورد: <bdi dir="ltr">` + perfume.id + `</bdi>`;
+      }
+    }
+
+    function applyFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      const brandEl = document.getElementById(`brand-select`);
+      const familyEl = document.getElementById(`family-select`);
+      const noteEl = document.getElementById(`note-select`);
+      const seasonEl = document.getElementById(`season-select`);
+      const concEl = document.getElementById(`conc-select`);
+
+      const q = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const brand = brandEl ? brandEl.value : ``;
+      const family = familyEl ? familyEl.value : ``;
+      const note = noteEl ? noteEl.value : ``;
+      const season = seasonEl ? seasonEl.value : ``;
+      const conc = concEl ? concEl.value : ``;
+
+      const filtered = PERFUMES.filter(function(p) {
+        if (savedOnlyMode && savedIds.indexOf(p.id) === -1) return false;
+        if (brand && p.brandEn !== brand) return false;
+        if (family && (p.families || []).indexOf(family) === -1) return false;
+        if (note && getAllNotesForPerfume(p).indexOf(note) === -1) return false;
+        if (season && (p.seasons || []).indexOf(season) === -1) return false;
+        if (conc && p.conc !== conc) return false;
+        if (q) {
+          const haystack = [
+            p.name,
+            p.faName,
+            p.brandEn,
+            p.brandFa,
+            p.families.join(` `),
+            p.accords.join(` `),
+            getAllNotesForPerfume(p).join(` `)
+          ].join(` `).toLowerCase();
+          if (haystack.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      renderPerfumeGrid(filtered);
+      renderFamilyInsights();
+      renderQuickNotes();
+
+      const counterEl = document.getElementById(`result-counter`);
+      if (counterEl) {
+        counterEl.textContent = `نمایش ` + toPersianDigits(filtered.length) + ` عطر از ` + toPersianDigits(PERFUMES.length) + ` رکورد`;
+      }
+    }
+
+    function renderPerfumeGrid(items) {
+      const grid = document.getElementById(`perfume-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+
+      if (items.length === 0) {
+        const empty = document.createElement(`div`);
+        empty.className = `empty-state`;
+        empty.innerHTML = `
+          <svg class="retro-star" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+          </svg>
+          <strong>هیچ عطری با ترکیب فیلترهای فعلی یافت نشد</strong>
+          <p>فیلترهای برند، نت یا گروه بویایی را تغییر دهید یا همه فیلترها را بازنشانی کنید.</p>
+          <button type="button" class="btn-pill btn-pill-black" onclick="resetAllFilters()">نمایش همه عطرها</button>
+        `;
+        grid.appendChild(empty);
+        return;
+      }
+
+      items.forEach(function(p) {
+        const wrap = document.createElement(`div`);
+        wrap.className = `card-wrapper`;
+
+        const card = document.createElement(`article`);
+        card.className = `perfume-card` + (p.id === selectedId ? ` is-selected` : ``);
+        card.dataset.id = p.id;
+        card.tabIndex = 0;
+        card.onclick = function() {
+          selectPerfume(p.id);
+        };
+        card.onkeydown = function(e) {
+          if (e.key === `Enter` || e.key === ` `) {
+            e.preventDefault();
+            selectPerfume(p.id);
+          }
+        };
+
+        const topRow = document.createElement(`div`);
+        topRow.className = `card-top-row`;
+
+        const brandSpan = document.createElement(`span`);
+        brandSpan.className = `card-brand-pill`;
+        brandSpan.textContent = p.brandFa;
+
+        const bmBtn = document.createElement(`button`);
+        bmBtn.type = `button`;
+        const isSaved = savedIds.indexOf(p.id) !== -1;
+        bmBtn.className = `bookmark-btn` + (isSaved ? ` is-saved` : ``);
+        bmBtn.setAttribute(`aria-label`, `نشان کردن ` + p.name);
+        bmBtn.setAttribute(`aria-pressed`, isSaved ? `true` : `false`);
+        bmBtn.innerHTML = `<i data-lucide="bookmark" width="16" height="16"></i>`;
+        bmBtn.onclick = function(e) {
+          toggleBookmark(p.id, e);
+        };
+
+        topRow.appendChild(brandSpan);
+        topRow.appendChild(bmBtn);
+
+        const titleEl = document.createElement(`h3`);
+        titleEl.className = `card-title`;
+        titleEl.innerHTML = p.faName !== p.name
+          ? p.faName + ` (<bdi dir="ltr">` + p.name + `</bdi>)`
+          : `<bdi dir="ltr">` + p.name + `</bdi>`;
+
+        const metaRow = document.createElement(`div`);
+        metaRow.className = `card-meta-row`;
+
+        p.families.forEach(function(fam) {
+          const tag = document.createElement(`span`);
+          tag.className = `meta-tag meta-tag-olive`;
+          tag.textContent = fam;
+          metaRow.appendChild(tag);
+        });
+
+        if (p.conc && p.conc !== `ثبت نشده`) {
+          const concTag = document.createElement(`span`);
+          concTag.className = `meta-tag`;
+          concTag.innerHTML = `<bdi dir="ltr">` + p.conc + `</bdi>`;
+          metaRow.appendChild(concTag);
+        }
+
+        const accordsEl = document.createElement(`p`);
+        accordsEl.className = `card-accords-line`;
+        accordsEl.textContent = `آکوردها: ` + (p.accords || []).slice(0, 4).join(` • `);
+
+        const actionRow = document.createElement(`div`);
+        actionRow.className = `card-action-row`;
+
+        const seasonText = document.createElement(`span`);
+        seasonText.className = `card-season-text`;
+        seasonText.textContent = `فصل: ` + (p.seasons || []).join(`، `);
+
+        const viewBtn = document.createElement(`button`);
+        viewBtn.type = `button`;
+        viewBtn.className = `btn-pill btn-pill-black btn-pill-sm`;
+        viewBtn.textContent = `شناسنامه کامل`;
+        viewBtn.onclick = function(e) {
+          e.stopPropagation();
+          selectPerfume(p.id);
+        };
+
+        actionRow.appendChild(seasonText);
+        actionRow.appendChild(viewBtn);
+
+        const bodyGroup = document.createElement(`div`);
+        bodyGroup.style.display = `grid`;
+        bodyGroup.style.gap = `var(--space-sm)`;
+        bodyGroup.appendChild(topRow);
+        bodyGroup.appendChild(titleEl);
+        bodyGroup.appendChild(metaRow);
+        bodyGroup.appendChild(accordsEl);
+
+        card.appendChild(bodyGroup);
+        card.appendChild(actionRow);
+        wrap.appendChild(card);
+        grid.appendChild(wrap);
+      });
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function resetAllFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      const brandEl = document.getElementById(`brand-select`);
+      const familyEl = document.getElementById(`family-select`);
+      const noteEl = document.getElementById(`note-select`);
+      const seasonEl = document.getElementById(`season-select`);
+      const concEl = document.getElementById(`conc-select`);
+      const savedBtn = document.getElementById(`saved-filter-btn`);
+
+      if (searchEl) searchEl.value = ``;
+      if (brandEl) brandEl.value = ``;
+      if (familyEl) familyEl.value = ``;
+      if (noteEl) noteEl.value = ``;
+      if (seasonEl) seasonEl.value = ``;
+      if (concEl) concEl.value = ``;
+      savedOnlyMode = false;
+      if (savedBtn) savedBtn.classList.remove(`is-active`);
+
+      applyFilters();
+    }
+
+    async function initApp() {
+      const sampleCountEl = document.getElementById(`indexed-sample-count`);
+      if (sampleCountEl) {
+        sampleCountEl.textContent = toPersianDigits(PERFUMES.length);
+      }
+
+      populateFilterDropdowns();
+      renderHeroSpotlight(PERFUMES[heroSpotIndex]);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const savedState = await window.notebookAppApi.getAppState();
+          if (savedState) {
+            if (Array.isArray(savedState.savedIds)) {
+              savedIds = savedState.savedIds;
+            }
+            if (savedState.selectedId && PERFUMES.some(function(p) { return p.id === savedState.selectedId; })) {
+              selectedId = savedState.selectedId;
+            }
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      updateSavedCounterUI();
+      applyFilters();
+      renderDossier(selectedId);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

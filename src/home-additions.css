@@ -1,0 +1,15 @@
+@import '@fontsource-variable/vazirmatn';
+/* Only support functional controls added to the untouched original design. */
+:root { --font-headline:'Vazirmatn Variable','Vazirmatn','DM Serif Display',sans-serif; --font-body:'Vazirmatn Variable','Vazirmatn','Lexend',sans-serif; --font-label:'Vazirmatn Variable','Vazirmatn','Lexend',sans-serif; }
+[hidden] { display:none !important; }
+.extra-navigation { flex-basis:100%; border-top:1px solid var(--outline-variant); padding-top:var(--space-xs); }
+.extra-navigation .nav-pill { min-height:36px; }
+.pagination-controls { display:flex; flex-wrap:wrap; gap:var(--space-sm); padding:var(--space-md) 0; align-items:center; justify-content:center; }
+.pagination-controls button:disabled { opacity:.5; cursor:default; box-shadow:none; transform:none; }
+.data-status { font-size:.8rem; color:var(--on-surface-variant); }
+.dossier-actions { display:flex; flex-wrap:wrap; gap:var(--space-xs); margin-top:var(--space-md); }
+.dossier-actions .btn-pill { padding:.35rem .65rem; font-size:.78rem; }
+.retailer-domain { text-decoration:none; box-shadow:1px 2px 0 var(--outline); }
+.retailer-domain:hover { background-color:var(--tertiary-wash); }
+.site-footer a { color:inherit; }
+.card-action-row .btn-pill { flex-shrink:0; }

@@ -1,0 +1,48 @@
+{
+  "sourceRecords": 1479,
+  "addedRecords": 1471,
+  "skippedRecords": 8,
+  "totalCatalog": 1483,
+  "brands": 161,
+  "unknownConcentration": 248,
+  "translatedNoteOccurrences": 11748,
+  "totalNoteOccurrences": 12402,
+  "untranslatedNameCount": 1408,
+  "untranslatedBrandCount": 73,
+  "yearKnown": 80,
+  "sourceBlob": "a5a95549617631cb6163b27cd9aa23e943342228",
+  "skipped": [
+    {
+      "id": "scento-tom-ford-oud-wood",
+      "reason": "duplicate or ambiguous variant"
+    },
+    {
+      "id": "scento-mfk-baccarat-rouge-540",
+      "reason": "duplicate or ambiguous variant"
+    },
+    {
+      "id": "scento-ysl-black-opium",
+      "reason": "duplicate or ambiguous variant"
+    },
+    {
+      "id": "scento-jo-malone-english-pear-and-freesia",
+      "reason": "duplicate or ambiguous variant"
+    },
+    {
+      "id": "scento-jo-malone-wood-sage-and-sea-salt",
+      "reason": "duplicate or ambiguous variant"
+    },
+    {
+      "id": "scento-afnan-supremacy-collectors-edition-2",
+      "reason": "same source and punctuation-equivalent variant"
+    },
+    {
+      "id": "scento-dior-sauvage-eau-de-parfum",
+      "reason": "duplicate or ambiguous variant"
+    },
+    {
+      "id": "scento-lattafa-asad-elixir",
+      "reason": "duplicate or ambiguous variant"
+    }
+  ]
+}

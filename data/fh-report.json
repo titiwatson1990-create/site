@@ -1,0 +1,3009 @@
+{
+  "sourceRecords": 1315,
+  "canonicalRecords": 1064,
+  "addedRecords": 550,
+  "skippedRecords": 514,
+  "baseCatalog": 1683,
+  "totalCatalog": 2233,
+  "brands": 191,
+  "pyramids": 2049,
+  "skipped": [
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "K",
+      "reason": "exact or potentially overlapping name",
+      "matched": "K by Dolce&Gabbana"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Q",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Q by Dolce&Gabbana"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Y",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Y Eau de Parfum"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Ani",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Ani"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Ege",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Ege"
+    },
+    {
+      "brand": "Afnan",
+      "name": "9 Am",
+      "reason": "exact or potentially overlapping name",
+      "matched": "9 AM"
+    },
+    {
+      "brand": "Afnan",
+      "name": "9 PM",
+      "reason": "exact or potentially overlapping name",
+      "matched": "9 PM"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Brit",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Brit"
+    },
+    {
+      "brand": "Etat Libre d'Orange",
+      "name": "Rien",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Rien"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Asad",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Asad"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Yara",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Yara"
+    },
+    {
+      "brand": "Mugler",
+      "name": "Angel",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Angel"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Zenne",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Zenne"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Herod",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Herod"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Kalan",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Kalan"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Oajan",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oajan"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Libre",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Libre"
+    },
+    {
+      "brand": "Amouage",
+      "name": "Search",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Search"
+    },
+    {
+      "brand": "Azzaro",
+      "name": "Chrome",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Chrome"
+    },
+    {
+      "brand": "Azzaro",
+      "name": "Wanted",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Wanted Eau de Parfum"
+    },
+    {
+      "brand": "Burberry",
+      "name": "London",
+      "reason": "exact or potentially overlapping name",
+      "matched": "London"
+    },
+    {
+      "brand": "Creed",
+      "name": "Erolfa",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Erolfa"
+    },
+    {
+      "brand": "Creed",
+      "name": "Viking",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Viking"
+    },
+    {
+      "brand": "Dior",
+      "name": "Jadore",
+      "reason": "exact or potentially overlapping name",
+      "matched": "J'adore"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Idylle",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Idylle"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Divine",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Divine"
+    },
+    {
+      "brand": "Kenzo",
+      "name": "Flower",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Flower by Kenzo"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Sicily",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Sicily"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Nanshe",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Nanshe"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Delina",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Delina"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Eragon",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eragon"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Layton",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Layton"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Oriana",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oriana"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Sedley",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Sedley"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Valaya",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Valaya"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Eternia",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eternia"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Weekend",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Weekend"
+    },
+    {
+      "brand": "Byredo",
+      "name": "Blanche",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Blanche"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "212 VIP",
+      "reason": "exact or potentially overlapping name",
+      "matched": "212 VIP"
+    },
+    {
+      "brand": "Creed",
+      "name": "Aventus",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aventus"
+    },
+    {
+      "brand": "Creed",
+      "name": "Carmina",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Carmina"
+    },
+    {
+      "brand": "Dior",
+      "name": "J'adore",
+      "reason": "exact or potentially overlapping name",
+      "matched": "J'adore"
+    },
+    {
+      "brand": "Dior",
+      "name": "Sauvage",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Sauvage"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "The One",
+      "reason": "exact or potentially overlapping name",
+      "matched": "The One for Men Eau de Parfum"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Caleche",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Calèche"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Beau",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Le Beau"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Male",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Le Male"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Scandal",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Scandal"
+    },
+    {
+      "brand": "Lancome",
+      "name": "Hypnose",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hypnôse"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Hayaati",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hayaati"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Khamrah",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Khamrah"
+    },
+    {
+      "brand": "Le Labo",
+      "name": "Rose 31",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Rose 31"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Hacivat",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hacivat"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Karagoz",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Karagoz"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Olympea",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Olympéa"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Phantom",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Phantom"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Pure XS",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Pure XS"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Athalia",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Athalia"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Castley",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Castley"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Haltane",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Haltane"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Meliora",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Meliora"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Pegasus",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Pegasus"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Perseus",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Perseus"
+    },
+    {
+      "brand": "Xerjoff",
+      "name": "Accento",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Accento"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Le Femme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Le Femme"
+    },
+    {
+      "brand": "Bond No. 9",
+      "name": "Brooklyn",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Brooklyn"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "212 Sexy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "212 Sexy"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "La Bomba",
+      "reason": "exact or potentially overlapping name",
+      "matched": "La Bomba"
+    },
+    {
+      "brand": "Creed",
+      "name": "Eladaria",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eladaria"
+    },
+    {
+      "brand": "Creed",
+      "name": "Himalaya",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Himalaya"
+    },
+    {
+      "brand": "Frederic Malle",
+      "name": "Monsieur",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Monsieur"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Oud Mood",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud Mood"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Invictus",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Invictus"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Carlisle",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Carlisle"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Galloway",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Galloway"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Greenley",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Greenley"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Percival",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Percival"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Oud Wood",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud Wood"
+    },
+    {
+      "brand": "Afnan",
+      "name": "9 Am Dive",
+      "reason": "exact or potentially overlapping name",
+      "matched": "9 AM Dive"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Tres Nuit",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Tres Nuit"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Good Girl",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Good Girl"
+    },
+    {
+      "brand": "Creed",
+      "name": "Centaurus",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Centaurus"
+    },
+    {
+      "brand": "Creed",
+      "name": "Delphinus",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Delphinus"
+    },
+    {
+      "brand": "Estee Lauder",
+      "name": "Beautiful",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Beautiful"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "Gentleman",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Gentleman"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "LInterdit",
+      "reason": "exact or potentially overlapping name",
+      "matched": "L'Interdit"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Yara Tous",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Yara Tous"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Hacivat X",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hacivat"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Godolphin",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Godolphin"
+    },
+    {
+      "brand": "Rasasi",
+      "name": "Hawas Ice",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hawas Ice"
+    },
+    {
+      "brand": "Tiziana Terenzi",
+      "name": "Andromeda",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Andromeda"
+    },
+    {
+      "brand": "Xerjoff",
+      "name": "Erba Pura",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Erba Pura"
+    },
+    {
+      "brand": "Afnan",
+      "name": "9 Pm Rebel",
+      "reason": "exact or potentially overlapping name",
+      "matched": "9 PM Rebel"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Blue Homme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Blue Homme"
+    },
+    {
+      "brand": "Creed",
+      "name": "Oud Zarian",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud Zarian"
+    },
+    {
+      "brand": "Davidoff",
+      "name": "Cool Water",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Cool Water"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Light Blue",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Light Blue"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "L'interdit",
+      "reason": "exact or potentially overlapping name",
+      "matched": "L'Interdit"
+    },
+    {
+      "brand": "Lacoste",
+      "name": "Pour Femme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Lacoste Pour Femme"
+    },
+    {
+      "brand": "Le Labo",
+      "name": "Another 13",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Another 13"
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Grand Soir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Grand Soir"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Black Gold",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Black Gold"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Wulong Cha",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Wūlóng Chá"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Rose Prick",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Rose Prick"
+    },
+    {
+      "brand": "Versace",
+      "name": "Dylan Blue",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Dylan Blue"
+    },
+    {
+      "brand": "Versace",
+      "name": "Eros Najim",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eros Najim"
+    },
+    {
+      "brand": "Viktor & Rolf",
+      "name": "Flowerbomb",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Flowerbomb"
+    },
+    {
+      "brand": "Xerjoff",
+      "name": "Aqua Regia",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aqua Regia"
+    },
+    {
+      "brand": "Afnan",
+      "name": "9 PM Elixir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "9 PM Elixir"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Rare Carbon",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Rare Carbon"
+    },
+    {
+      "brand": "Creed",
+      "name": "Fleurissimo",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fleurissimo"
+    },
+    {
+      "brand": "Dior",
+      "name": "Eau Sauvage",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eau Sauvage"
+    },
+    {
+      "brand": "Dior",
+      "name": "Poison Girl",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Poison Girl"
+    },
+    {
+      "brand": "Estee Lauder",
+      "name": "White Linen",
+      "reason": "exact or potentially overlapping name",
+      "matched": "White Linen"
+    },
+    {
+      "brand": "Hermes",
+      "name": "24 Faubourg",
+      "reason": "exact or potentially overlapping name",
+      "matched": "24, Faubourg"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "Boss Orange",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Boss Orange"
+    },
+    {
+      "brand": "Initio Parfums Prives",
+      "name": "Side Effect",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Side Effect"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Ana Abiyedh",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Ana Abiyedh"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Raed Silver",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Ra'ed Silver"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Red Tobacco",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Red Tobacco"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Wild Fruits",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Wild Fruits"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Lost Cherry",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Lost Cherry"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Oud Voyager",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud Voyager"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Vanilla Sex",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Vanilla Sex"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "White Suede",
+      "reason": "exact or potentially overlapping name",
+      "matched": "White Suede"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Black Opium",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Black Opium"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Rare Passion",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Rare Passion"
+    },
+    {
+      "brand": "Amouage",
+      "name": "Love Delight",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Love Delight"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Odyssey Mega",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Odyssey Mega"
+    },
+    {
+      "brand": "Creed",
+      "name": "Wind Flowers",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Wind Flowers"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua Di Gio",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Acqua di Giò"
+    },
+    {
+      "brand": "Louis Vuitton",
+      "name": "Ombre Nomade",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Ombre Nomade"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Cedrat Boise",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Cedrat Boise"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Coco Vanille",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Coco Vanille"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Roses Greedy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Roses Greedy"
+    },
+    {
+      "brand": "Montale",
+      "name": "Intense Cafe",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Intense Cafe"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Bitter Peach",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bitter Peach"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Black Orchid",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Black Orchid"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Grey Vetiver",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Grey Vetiver"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Jasmin Rouge",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Jasmin Rouge"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Noir De Noir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Noir de Noir"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Noir Extreme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Noir Extreme"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Oud Minerale",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud Minérale"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Santal Blush",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Santal Blush"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Soleil Blanc",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Soleil Blanc"
+    },
+    {
+      "brand": "Amouage",
+      "name": "Interlude Man",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Interlude 53 Man"
+    },
+    {
+      "brand": "Amouage",
+      "name": "Reflection 45",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Reflection"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Black Saffron",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Black Saffron"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "212 Vip Black",
+      "reason": "exact or potentially overlapping name",
+      "matched": "212 VIP Black"
+    },
+    {
+      "brand": "Creed",
+      "name": "Love In Black",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Love In Black"
+    },
+    {
+      "brand": "Creed",
+      "name": "Love In White",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Love in White"
+    },
+    {
+      "brand": "Creed",
+      "name": "Queen of Silk",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Queen of Silk"
+    },
+    {
+      "brand": "Creed",
+      "name": "Spring Flower",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Spring Flower"
+    },
+    {
+      "brand": "Dior",
+      "name": "Homme Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Dior Homme Intense"
+    },
+    {
+      "brand": "Frederic Malle",
+      "name": "Musc Ravageur",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Musc Ravageur"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Terre DHermes",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Terre d’Hermès"
+    },
+    {
+      "brand": "Jovoy Paris",
+      "name": "Psychédélique",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Psychédélique"
+    },
+    {
+      "brand": "Kenzo",
+      "name": "Homme Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Kenzo Homme Intense"
+    },
+    {
+      "brand": "Kilian",
+      "name": "Angels' Share",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Angels' Share"
+    },
+    {
+      "brand": "Lacoste",
+      "name": "L.12.12 Blanc",
+      "reason": "exact or potentially overlapping name",
+      "matched": "L.12.12 Blanc"
+    },
+    {
+      "brand": "Lacoste",
+      "name": "Touch of Pink",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Touch of Pink"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Cosmic Pepper",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Cosmic Pepper"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Instant Crush",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Instant Crush"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Roses Vanille",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Roses Vanille"
+    },
+    {
+      "brand": "Rasasi",
+      "name": "Hawas for Him",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hawas for Him"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Black Lacquer",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Black Lacquer"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Ombre Leather",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Ombré Leather"
+    },
+    {
+      "brand": "Xerjoff",
+      "name": "Alexandria Ii",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Alexandria II"
+    },
+    {
+      "brand": "Xerjoff",
+      "name": "XJ 1861 Naxos",
+      "reason": "exact or potentially overlapping name",
+      "matched": "1861 Naxos"
+    },
+    {
+      "brand": "Afnan",
+      "name": "9 Pm Night Out",
+      "reason": "exact or potentially overlapping name",
+      "matched": "9 PM Night Out"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Supremacy Gold",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Supremacy Gold"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Supremacy Pink",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Supremacy Pink"
+    },
+    {
+      "brand": "Amouage",
+      "name": "Jubilation Xxv",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Jubilation XXV Man"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Hunter Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hunter Intense"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Very Good Girl",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Very Good Girl"
+    },
+    {
+      "brand": "Chanel",
+      "name": "Bleu de Chanel",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bleu de Chanel"
+    },
+    {
+      "brand": "Creed",
+      "name": "Absolu Aventus",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Absolu Aventus"
+    },
+    {
+      "brand": "Creed",
+      "name": "Viking Cologne",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Viking Cologne"
+    },
+    {
+      "brand": "Dior",
+      "name": "Sauvage Elixir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Sauvage Elixir"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua di Gioia",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Acqua di Giò"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Terre d'Hermes",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Terre d’Hermès"
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Oud Satin Mood",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud Satin Mood"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Afrika Olifant",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Afrika-Olifant"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Sultan Vetiver",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Sultan Vetiver"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Bois Pacifique",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bois Pacifique"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Myrrhe Mystere",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Myrrhe Mystère"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Tuscan Leather",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Tuscan Leather"
+    },
+    {
+      "brand": "Creed",
+      "name": "Jardin d'Amalfi",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Jardin d'Amalfi"
+    },
+    {
+      "brand": "Creed",
+      "name": "Original Santal",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Original Santal"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Voyage D'hermes",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Voyage DHermes"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Al Noble Safeer",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Al Noble Ameer"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Al Noble Wazeer",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Al Noble Ameer"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Oud Mood Elixir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud Mood Elixir"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Aoud Lemon Mint",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aoud Lemon Mint"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Fan Your Flames",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fan Your Flames"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Suede Et Safran",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Suède et Safran"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "1 Million Lucky",
+      "reason": "exact or potentially overlapping name",
+      "matched": "1 Million Lucky"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Delina Exclusif",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Delina Exclusif"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Delina la Rosée",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Delina La Rosée"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Tobacco Vanille",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Tobacco Vanille"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Supremacy Purple",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Supremacy Purple"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Supremacy Silver",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Supremacy Silver"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Oud",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Oud"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Odyssey Wild One",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Odyssey Wild One"
+    },
+    {
+      "brand": "Creed",
+      "name": "Acqua Fiorentina",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Acqua Fiorentina"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Devotion Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Devotion Intense, ."
+    },
+    {
+      "brand": "Ex Nihilo",
+      "name": "Fleur Narcotique",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fleur Narcotique"
+    },
+    {
+      "brand": "Lancome",
+      "name": "La Vie Est Belle",
+      "reason": "exact or potentially overlapping name",
+      "matched": "La Vie Est Belle"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Fougere D'argent",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fougère D'Argent"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Fucking Fabulous",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fucking Fabulous"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Neroli Portofino",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Neroli Portofino"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Supremacy Incense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Supremacy Incense"
+    },
+    {
+      "brand": "Burberry",
+      "name": "My Burberry Blush",
+      "reason": "exact or potentially overlapping name",
+      "matched": "My Burberry Blush"
+    },
+    {
+      "brand": "Chanel",
+      "name": "Coco Mademoiselle",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Coco Mademoiselle"
+    },
+    {
+      "brand": "Creed",
+      "name": "Green Irish Tweed",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Green Irish Tweed"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Dolce & Gabbana K",
+      "reason": "exact or potentially overlapping name",
+      "matched": "K by Dolce&Gabbana"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Stronger With You",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Stronger With You"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "Very Irresistible",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Very Irresistible"
+    },
+    {
+      "brand": "Initio Parfums Prives",
+      "name": "Oud for Greatness",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud for Greatness"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Beau Le Parfum",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Le Beau Le Parfum"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Fan Your Flames X",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fan Your Flames"
+    },
+    {
+      "brand": "Creed",
+      "name": "Pure White Cologne",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Pure White Cologne"
+    },
+    {
+      "brand": "Creed",
+      "name": "Royal Princess Oud",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Royal Princess Oud"
+    },
+    {
+      "brand": "Creed",
+      "name": "Tabarome Millésime",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Tabarome Millésime"
+    },
+    {
+      "brand": "Frederic Malle",
+      "name": "Portrait of a Lady",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Portrait of a Lady"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Eau Des Merveilles",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eau des Merveilles"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "Boss Bottled Night",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Boss Bottled Night"
+    },
+    {
+      "brand": "Kilian",
+      "name": "Love, don't be shy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Love, Don't Be Shy"
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Baccarat Rouge 540",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Baccarat Rouge 540"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "La Nuit De L'Homme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "La Nuit de L'Homme"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Supremacy In Heaven",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Supremacy in Heaven"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Iconic",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Iconic"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Maleka",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Maleka"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club de Nuit Untold",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Untold"
+    },
+    {
+      "brand": "Creed",
+      "name": "Virgin Island Water",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Virgin Island Water"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Lapetite Robe Noire",
+      "reason": "exact or potentially overlapping name",
+      "matched": "La Petite Robe Noire"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Hundred Silent Ways",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hundred Silent Ways"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Eau de Soleil Blanc",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eau de Soleil Blanc"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Mandarino Di Amalfi",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Mandarino di Amalfi"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Intense Man"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Sillage",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Sillage"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Odyssey Mandarin Sky",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Odyssey Mandarin Sky"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "La Petite Robe Noire",
+      "reason": "exact or potentially overlapping name",
+      "matched": "La Petite Robe Noire"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Un Jardin Sur Le Nil",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Un Jardin sur le Nil"
+    },
+    {
+      "brand": "Creed",
+      "name": "Silver Mountain Water",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Silver Mountain Water"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "L'instant de Guerlain",
+      "reason": "exact or potentially overlapping name",
+      "matched": "LInstant De Guerlain"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Badee Al Oud Amethyst",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bade'e Al Oud Amethyst"
+    },
+    {
+      "brand": "Nishane",
+      "name": "Hundred Silent Ways X",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hundred Silent Ways"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Amber Oud Gold Edition",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Amber Oud Gold Edition"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Imperiale",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Imperiale"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club de Nuit Milestone",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Milestone"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Urban Man",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Urban Man"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Si Eau de Toilette - .",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Si"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Precieux 1",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Precieux"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club de Nuit Intense Man",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Intense Man"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Precieux Iv",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Precieux"
+    },
+    {
+      "brand": "Creed",
+      "name": "Love In White For Summer",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Love in White for Summer"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Supremacy Not Only Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Supremacy Not Only Intense"
+    },
+    {
+      "brand": "Lancome",
+      "name": "La Vie Est Belle Intensement",
+      "reason": "exact or potentially overlapping name",
+      "matched": "La Vie est Belle Intensément"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club de Nuit Urban Man Elixir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Urban Man Elixir"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Y EAU DE PARFUM SPRAY for MEN",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Aqua Allegoria Nerolia Vetiver",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aqua Allegoria Forte Nerolia Vetiver"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Million Gold EAU DE PARFUM INTENSE",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Million Gold Intense"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Private Key To My Love",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club De Nuit Private Key To My Life"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Private Key To My Soul",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club De Nuit Private Key To My Life"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Terre DHermes Cologne for Men - Pure",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Lancome",
+      "name": "Hypnose Perfume for Women by Lancome",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "Gentleman Cologne for Men by Givenchy",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club De Nuit Intense EAU DE PARFUM PEN",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Club de Nuit Intense Man"
+    },
+    {
+      "brand": "Bond No. 9",
+      "name": "Brooklyn Cologne for Men by Bond No. 9",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Hajar Perfume for Unisex - Pure Perfume",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "K Cologne for Men - Eau de Parfum Spray",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "YSL la Nuit de L'Homme for Men by YSL -",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Amouage",
+      "name": "Gold EAU DE PARFUM SPRAY ON CARD for MEN",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "L'Interdit Perfume for Women by Givenchy",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Afnan 9 PM Rebel Cologne for Men by Afnan",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "K Cologne for Men - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "K Cologne for Men - Eau de Toilette Spray",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Black Oud Perfume for Unisex - Pure Perfume",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Mukhallath Perfume for Unisex - Pure Perfume",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Club de Nuit Iconic Cologne for Men by Armaf",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dior",
+      "name": "Jadore EAU DE PARFUM SPRAY ON CARD for WOMEN",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Afnan",
+      "name": "Afnan Rare Carbon Perfume for Unisex by Afnan",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Terre D'Hermes Cologne for Men by Hermes Pure",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Xerjoff",
+      "name": "Kobe Perfume for Unisex by Xerjoff Parfum ( )",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "YSL Y Cologne for Men - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Creed",
+      "name": "Millesime Imperial Cologne for Men - Millesime",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "Hugo Boss Alive Perfume for Women by Hugo Boss",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Lattafa the Kingdom Cologne for Men by lattafa",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Bahr Cologne for Men - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Oudi Cologne for Men - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Q EAU DE PARFUM SPRAY & EAU DE PARFUM for WOMEN",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Vera Wang",
+      "name": "Princess Perfume for Women - Bubbly Bubble Bath",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua di Gio Perfume for Women by Giorgio Armani",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Mancera",
+      "name": "Mancera Wild Fruits Perfume for Women by Mancera",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Fabulous Perfume for Unisex by Tom Ford",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Haneen Cologne for Men - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Noir Extreme Cologne for Men by Tom Ford",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Flora Perfume for Women - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Jameela Cologne for Men - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Armaf Club de Nuit Oud Perfume for Unisex by Armaf",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Faris Perfume for Unisex - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Tom Ford Black Orchid Perfume for Women by Tom Ford",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Narjis Perfume for Unisex - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Armaf",
+      "name": "Armaf Club de Nuit Bling Perfume for Unisex by Armaf",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Hermes",
+      "name": "24 Faubourg Perfume for Women - Parfum De Luxe Purse",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Olympea Perfume for Women by Paco Rabanne Parfum ( )",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Mukhallath Cologne for Men - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Weekend EAU DE PARFUM SPRAY (NEW PACKAGING) for WOMEN",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Solitaire Perfume for Unisex - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Olympea Flora Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Tom Ford",
+      "name": "Cafe Rose EAU DE PARFUM SPRAY (EDITION 2023) for UNISEX",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Musk Floral Perfume for Women - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Paco Rabanne Million Gold Cologne for Men by Paco Rabanne",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Paco Rabanne Million Gold Perfume for Women by Paco Rabanne",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Musk Cologne for Men by Al Haramain Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Musk Al Haramain Perfume for Women - Concentrated Perfume Oil",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "La Petite Robe Noire Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Al Haramain Amber Oud Aqua Dubai Cologne for Men by Al Haramain",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Creed",
+      "name": "Original Santal Perfume for Unisex by Creed Eau de Parfum Splash",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "LInterdit Absolu Intense Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Dolce and Gabbana Q Intense Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "Pi",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Pi"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Her",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Her"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Defy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Defy"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Rush",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Rush"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Fame",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fame"
+    },
+    {
+      "brand": "Versace",
+      "name": "Eros",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eros Eau de Parfum"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Touch",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Touch"
+    },
+    {
+      "brand": "Clinique",
+      "name": "Happy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Happy"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Bloom",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bloom"
+    },
+    {
+      "brand": "Jimmy Choo",
+      "name": "Fever",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fever"
+    },
+    {
+      "brand": "Lancome",
+      "name": "Idole",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Idôle"
+    },
+    {
+      "brand": "Marc Jacobs",
+      "name": "Daisy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Daisy"
+    },
+    {
+      "brand": "Marc Jacobs",
+      "name": "Honey",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Honey"
+    },
+    {
+      "brand": "Prada",
+      "name": "Amber",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Amber"
+    },
+    {
+      "brand": "Prada",
+      "name": "Candy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Candy"
+    },
+    {
+      "brand": "Thierry Mugler",
+      "name": "Alien",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Alien"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Donna",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Donna"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Beauty",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Beauty"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "CK One",
+      "reason": "exact or potentially overlapping name",
+      "matched": "CK One"
+    },
+    {
+      "brand": "Chloe",
+      "name": "Nomade",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Nomade"
+    },
+    {
+      "brand": "Coach",
+      "name": "Dreams",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Coach Dreams"
+    },
+    {
+      "brand": "Dior",
+      "name": "Addict",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Addict"
+    },
+    {
+      "brand": "Dior",
+      "name": "Poison",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Poison"
+    },
+    {
+      "brand": "Diptyque",
+      "name": "Do Son",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Do Son"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Bamboo",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bamboo"
+    },
+    {
+      "brand": "Lancome",
+      "name": "Tresor",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Trésor"
+    },
+    {
+      "brand": "Montblanc",
+      "name": "Legend",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Legend Eau de Parfum"
+    },
+    {
+      "brand": "Viktor & Rolf",
+      "name": "Bonbon",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bonbon"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Goddess",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Goddess"
+    },
+    {
+      "brand": "Diptyque",
+      "name": "Tam Dao",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Tam Dao"
+    },
+    {
+      "brand": "Frederic Malle",
+      "name": "Promise",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Promise"
+    },
+    {
+      "brand": "Jimmy Choo",
+      "name": "Blossom",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Blossom"
+    },
+    {
+      "brand": "Jimmy Choo",
+      "name": "Illicit",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Illicit"
+    },
+    {
+      "brand": "Jimmy Choo",
+      "name": "Man Ice",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Man Ice"
+    },
+    {
+      "brand": "Marc Jacobs",
+      "name": "Perfect",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Perfect"
+    },
+    {
+      "brand": "Moschino",
+      "name": "Toy Boy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Toy Boy"
+    },
+    {
+      "brand": "Parfums de Marly",
+      "name": "Cassili",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Cassili"
+    },
+    {
+      "brand": "Ralph Lauren",
+      "name": "Romance",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Romance"
+    },
+    {
+      "brand": "Versace",
+      "name": "Dreamer",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Dreamer"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Eternity",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eternity for Men"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Euphoria",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Euphoria"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Devotion",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Devotion"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Shalimar",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Shalimar"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "La Belle",
+      "reason": "exact or potentially overlapping name",
+      "matched": "La Belle"
+    },
+    {
+      "brand": "Montblanc",
+      "name": "Explorer",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Explorer"
+    },
+    {
+      "brand": "Prada",
+      "name": "Paradoxe",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Paradoxe"
+    },
+    {
+      "brand": "Ralph Lauren",
+      "name": "Polo Red",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Polo Red"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Obsession",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Obsession"
+    },
+    {
+      "brand": "Diptyque",
+      "name": "Vetyverio",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Vetyverio"
+    },
+    {
+      "brand": "Jo Malone",
+      "name": "Red Roses",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Red Roses"
+    },
+    {
+      "brand": "Kilian",
+      "name": "Dark Lord",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Dark Lord"
+    },
+    {
+      "brand": "Lacoste",
+      "name": "Essential",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Lacoste Essential"
+    },
+    {
+      "brand": "Le Labo",
+      "name": "Santal 33",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Santal 33"
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "A la rose",
+      "reason": "exact or potentially overlapping name",
+      "matched": "À la rose"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "1 Million",
+      "reason": "exact or potentially overlapping name",
+      "matched": "1 Million"
+    },
+    {
+      "brand": "Ralph Lauren",
+      "name": "Polo Blue",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Polo Blue"
+    },
+    {
+      "brand": "Salvatore Ferragamo",
+      "name": "Signorina",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Signorina"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Her Elixir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Her Elixir"
+    },
+    {
+      "brand": "Dior",
+      "name": "Fahrenheit",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fahrenheit"
+    },
+    {
+      "brand": "Diptyque",
+      "name": "Philosykos",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Philosykos"
+    },
+    {
+      "brand": "Marc Jacobs",
+      "name": "Daisy Love",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Daisy Love"
+    },
+    {
+      "brand": "Michael Kors",
+      "name": "Wonderlust",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Wonderlust"
+    },
+    {
+      "brand": "Mugler",
+      "name": "Angel Nova",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Angel Nova"
+    },
+    {
+      "brand": "Ralph Lauren",
+      "name": "Polo Black",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Polo Black"
+    },
+    {
+      "brand": "Versace",
+      "name": "Pour Homme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Pour Homme"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Mr Burberry",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Mr. Burberry"
+    },
+    {
+      "brand": "Burberry",
+      "name": "My Burberry",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Mr. Burberry"
+    },
+    {
+      "brand": "Dior",
+      "name": "Pure Poison",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Pure Poison"
+    },
+    {
+      "brand": "Frederic Malle",
+      "name": "Rose & Cuir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Rose & Cuir"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Armani Code",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Armani Code"
+    },
+    {
+      "brand": "Marc Jacobs",
+      "name": "Daisy Dream",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Daisy Dream"
+    },
+    {
+      "brand": "Prada",
+      "name": "Candy Gloss",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Candy Gloss"
+    },
+    {
+      "brand": "Bvlgari",
+      "name": "Man in Black",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Man In Black"
+    },
+    {
+      "brand": "Diptyque",
+      "name": "Eau Des Sens",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eau des Sens"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "The Only One",
+      "reason": "exact or potentially overlapping name",
+      "matched": "The Only One"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "My Way Ylang",
+      "reason": "exact or potentially overlapping name",
+      "matched": "My Way Ylang"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Mon Guerlain",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Mon Guerlain"
+    },
+    {
+      "brand": "Versace",
+      "name": "Crystal Noir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Crystal Noir"
+    },
+    {
+      "brand": "Byredo",
+      "name": "Bal d'Afrique",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bal d'Afrique"
+    },
+    {
+      "brand": "Byredo",
+      "name": "Black Saffron",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Black Saffron"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Ch Bad Boy Le",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Ch Bad Boy"
+    },
+    {
+      "brand": "Diptyque",
+      "name": "Fleur De Peau",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Fleur de Peau"
+    },
+    {
+      "brand": "Frederic Malle",
+      "name": "Carnal Flower",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Carnal Flower"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Bloom Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bloom Intense"
+    },
+    {
+      "brand": "Jo Malone",
+      "name": "Wild Bluebell",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Wild Bluebell"
+    },
+    {
+      "brand": "Juicy Couture",
+      "name": "Viva La Juicy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Viva La Juicy"
+    },
+    {
+      "brand": "Lattafa",
+      "name": "Khamrah Qahwa",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Khamrah Qahwa"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "Boss The Scent",
+      "reason": "exact or potentially overlapping name",
+      "matched": "BOSS The Scent"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Male Elixir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Le Male Elixir"
+    },
+    {
+      "brand": "Jimmy Choo",
+      "name": "Jimmy Choo Man",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Jimmy Choo Man"
+    },
+    {
+      "brand": "Jo Malone",
+      "name": "Oud & Bergamot",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud & Bergamot"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Phantom Parfum",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Phantom Parfum"
+    },
+    {
+      "brand": "Versace",
+      "name": "Yellow Diamond",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Yellow Diamond"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Bad Boy Extreme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bad Boy Extreme"
+    },
+    {
+      "brand": "Creed",
+      "name": "Aventus For Her",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aventus for Her"
+    },
+    {
+      "brand": "Dior",
+      "name": "Hypnotic Poison",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Hypnotic Poison"
+    },
+    {
+      "brand": "Frederic Malle",
+      "name": "Eau De Magnolia",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eau de Magnolia"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Twilly D'hermes",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Twilly d'Hermès"
+    },
+    {
+      "brand": "Versace",
+      "name": "Man Eau Fraiche",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Man Eau Fraiche"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "D & G Light Blue",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Light Blue"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Beau Narcisse",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Le Beau Narcisse"
+    },
+    {
+      "brand": "Prada",
+      "name": "La Femme Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "La Femme Intense"
+    },
+    {
+      "brand": "Prada",
+      "name": "Luna Rossa Black",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Luna Rossa Black"
+    },
+    {
+      "brand": "Prada",
+      "name": "Luna Rossa Ocean",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Luna Rossa Ocean"
+    },
+    {
+      "brand": "Prada",
+      "name": "Paradoxe Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Paradoxe Intense"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Ch Bad Boy Cobalt",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bad Boy Cobalt"
+    },
+    {
+      "brand": "Chanel",
+      "name": "Chance Eau Tendre",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Chance Eau Tendre"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "Invictus Platinum",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Invictus Platinum"
+    },
+    {
+      "brand": "Prada",
+      "name": "Luna Rossa Carbon",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Luna Rossa Carbon"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Voce Viva Intensa",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Valentino Voce Viva Intensa"
+    },
+    {
+      "brand": "Viktor & Rolf",
+      "name": "Flowerbomb Nectar",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Flowerbomb Nectar"
+    },
+    {
+      "brand": "Carolina Herrera",
+      "name": "Ch Bad Boy Extreme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bad Boy Extreme"
+    },
+    {
+      "brand": "Dior",
+      "name": "Jadore Infinissime",
+      "reason": "exact or potentially overlapping name",
+      "matched": "J'adore Infinissime"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Armani Code Absolu",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Armani Code Absolu"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Donna Born in Roma",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Donna Born in Roma"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua di Gio Elixir",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Acqua di Giò Elixir"
+    },
+    {
+      "brand": "Jimmy Choo",
+      "name": "I Want Choo Forever",
+      "reason": "exact or potentially overlapping name",
+      "matched": "I Want Choo Forever"
+    },
+    {
+      "brand": "Kayali",
+      "name": "Eden Juicy Apple 01",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eden Juicy Apple"
+    },
+    {
+      "brand": "Marc Jacobs",
+      "name": "Daisy Ever So Fresh",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Daisy Ever So Fresh"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Black Opium Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Black Opium Intense"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Bloom Acqua Di Fiori",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Gucci Bloom Acqua di Fiori"
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Gentle Fluidity Gold",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Gentle Fluidity Gold"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua di Gio Profondo",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Acqua Di Giò Profondo"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Flora Gorgeous Orchid",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Gucci Flora Gorgeous Orchid"
+    },
+    {
+      "brand": "Hugo Boss",
+      "name": "Boss Bottled Infinite",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Boss Bottled Infinite"
+    },
+    {
+      "brand": "Initio Parfums Prives",
+      "name": "Oud For Greatness Neo",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Oud for Greatness"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Male Elixir Absolu",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Le Male Elixir Absolu"
+    },
+    {
+      "brand": "Kilian",
+      "name": "Flower Of Immortality",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Flower of Immortality"
+    },
+    {
+      "brand": "Versace",
+      "name": "Bright Crystal Absolu",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bright Crystal Absolu"
+    },
+    {
+      "brand": "Versace",
+      "name": "Dylan Blue Pour Femme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Dylan Blue Pour Homme"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Black Opium Le Parfum",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Black Opium Le Parfum"
+    },
+    {
+      "brand": "Dior",
+      "name": "Miss Dior Rose N'roses",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Miss Dior Rose N'Roses"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua Di Gioia Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Acqua Di Gio Intense"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Bloom Nettare Di Fiori",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Bloom Nettare di Fiori"
+    },
+    {
+      "brand": "Jo Malone",
+      "name": "English Pear & Freesia",
+      "reason": "exact or potentially overlapping name",
+      "matched": "English Pear & Freesia"
+    },
+    {
+      "brand": "Maison Francis Kurkdjian",
+      "name": "Gentle Fluidity Silver",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Gentle Fluidity Silver"
+    },
+    {
+      "brand": "Viktor & Rolf",
+      "name": "Spicebomb Dark Leather",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Spicebomb Dark Leather"
+    },
+    {
+      "brand": "Viktor & Rolf",
+      "name": "Spicebomb Night Vision",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Spicebomb Night Vision"
+    },
+    {
+      "brand": "Azzaro",
+      "name": "The Most Wanted Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "The Most Wanted Eau de Parfum Intense"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Light Blue Summer Vibes",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Light Blue Summer Vibes"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Flora Gorgeous Gardenia",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Flora Gorgeous Gardenia"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "Le Beau Paradise Garden",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Le Beau Paradise Garden"
+    },
+    {
+      "brand": "Marc Jacobs",
+      "name": "Daisy Eau So Fresh Glow",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Daisy Eau So Fresh"
+    },
+    {
+      "brand": "Givenchy",
+      "name": "Gentleman Reserve Privee",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Gentleman Réserve Privée"
+    },
+    {
+      "brand": "Issey Miyake",
+      "name": "L'Eau d'Issey pour Homme",
+      "reason": "exact or potentially overlapping name",
+      "matched": "L'Eau d'Issey Pour Homme"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "La Belle Paradise Garden",
+      "reason": "exact or potentially overlapping name",
+      "matched": "La Belle Paradise Garden"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Aqua Allegoria Florabloom",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aqua Allegoria Florabloom"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Eternity Eau de Parfum - .",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Eternity for Men"
+    },
+    {
+      "brand": "Juicy Couture",
+      "name": "Viva La Juicy Gold Couture",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Viva La Juicy Gold Couture"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Donna Born in Roma Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Donna Born in Roma Intense"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "D & G Light Blue Eau Intense",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Light Blue Eau Intense"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Donna Born in Roma Extradose",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Born in Roma Extradose"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "Mon Paris for Women by YSL -",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "D & G Light Blue Summer Vibes",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Light Blue Summer Vibes"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Donna Born In Roma Yellow Dream",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Donna Born in Roma Yellow Dream"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Uomo Born in Roma Coral Fantasy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Uomo Born in Roma Coral Fantasy"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Emporio Armani Stronger With You",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Emporio Armani Stronger With You Parfum"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Aqua Allegoria Mandarine Basilic",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aqua Allegoria Mandarine Basilic"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Donna Born in Roma Coral Fantasy",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Donna Born in Roma Coral Fantasy"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Aqua Allegoria Bergamote Calabria",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aqua Allegoria Bergamote Calabria"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Aqua Allegoria Nerolia Vetiver Forte",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aqua Allegoria Nerolia Vetiver"
+    },
+    {
+      "brand": "Prada",
+      "name": "Prada Amber Cologne for Men by Prada",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Yves Saint Laurent",
+      "name": "L'Homme YSL Cologne for Men by YSL -",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Prada",
+      "name": "Luna Rossa Ocean Cologne for Men - Le",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Donna Born in Roma Purple Melancholia",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Born in Roma Purple Melancholia"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Aqua Allegoria Mandarine Basilic Forte",
+      "reason": "exact or potentially overlapping name",
+      "matched": "Aqua Allegoria Mandarine Basilic"
+    },
+    {
+      "brand": "Guerlain",
+      "name": "Shalimar Perfume for Women by Guerlain",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Gucci Bamboo Perfume for Women by Gucci",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Eternity Cologne for Men by Calvin Klein",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Mugler",
+      "name": "Alien EAU DE PARFUM REFILL BOTTLE for WOMEN",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Rasasi",
+      "name": "Rasasi Hawas Eclat Perfume for Women by Rasasi",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Gucci",
+      "name": "Bloom Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Prada",
+      "name": "Prada Luna Rossa Ocean Cologne for Men by Prada",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Rasasi",
+      "name": "Rasasi Hawas London Perfume for Unisex by Rasasi",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Paco Rabanne",
+      "name": "1 Million Elixir Cologne for Men - Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Devotion Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Eternity Cologne for Men by Calvin Klein Parfum ( )",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dior",
+      "name": "Hypnotic Poison Perfume for Women by Christian Dior",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Armani My Way EAU DE PARFUM SPRAY ON CARD for WOMEN",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Burberry",
+      "name": "Her Elixir Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Calvin Klein",
+      "name": "Eternity EAU DE PARFUM INTENSE SPRAY ON CARD for WOMEN",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "The Only One Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "John Varvatos",
+      "name": "John Varvatos Vintage Cologne for Men by John Varvatos",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Giorgio Armani",
+      "name": "Acqua di Gio Profondo Cologne for Men by Giorgio Armani",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Jo Malone",
+      "name": "Jo Malone Wild Bluebell Perfume for Unisex by Jo Malone",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Dolce & Gabbana",
+      "name": "Light Blue Eau Intense Cologne for Men by Dolce & Gabbana",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Voce Viva Intensa Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Valentino",
+      "name": "Donna Born In Roma Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Viktor & Rolf",
+      "name": "Flowerbomb Extreme Perfume for Women - Eau de Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Hermes",
+      "name": "Eau d Orange Verte Perfume for Unisex - Eau de Toilette (Concentre)",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Al Haramain",
+      "name": "Al Haramain Amber Oud Exclusif Emerald Perfume for Unisex by Al Haramain",
+      "reason": "retail listing or format ambiguity"
+    },
+    {
+      "brand": "Jean Paul Gaultier",
+      "name": "le Male Elixir Absolu Cologne for Men by Jean Paul Gaultier Parfum Intense",
+      "reason": "retail listing or format ambiguity"
+    }
+  ]
+}
