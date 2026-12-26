@@ -1,0 +1,6 @@
+name = "scentify"
+main = "dist/server/index.js"
+compatibility_date = "2025-04-04"
+
+[build]
+command = "npm run build"

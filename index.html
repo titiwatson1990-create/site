@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="moderne">
+  <title>Scentify | بانک اطلاعات تخصصی عطرها</title><link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="stylesheet" href="/fonts/home-fonts.css">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Base Moderne palette adapted with warm cream & olive hero */
+      --background: #f5efe0;
+      --surface-container-low: #fbf7ec;
+      --surface-container: #eae1cc;
+      --surface-container-high: #ded2b7;
+
+      /* Olive Hero & Retro Surfaces */
+      --hero-olive: #95a361;
+      --hero-olive-soft: #b3bf84;
+      --hero-olive-deep: #7a8848;
+
+      /* Ink & Black Pills */
+      --on-surface: #181815;
+      --on-surface-variant: #4a483f;
+      --pill-black: #181815;
+      --pill-black-hover: #31312b;
+      --on-pill-black: #fbf7ec;
+
+      /* Rules */
+      --outline: #181815;
+      --outline-variant: #d2c7af;
+
+      /* Accents */
+      --primary: #1f6f6b;
+      --on-primary: #ffffff;
+      --primary-container: #c7dfd7;
+      --on-primary-container: #134744;
+      --secondary: #ad431b;
+      --tertiary: #e0a526;
+      --tertiary-wash: #f4e2b3;
+      --error: #9a1f3a;
+      --on-error: #ffffff;
+
+      /* Semantic & Focus */
+      --positive: #2d6a4f;
+      --warning: #b07414;
+      --focus: #1f6f6b;
+
+      /* Data series */
+      --data-1: #1f6f6b;
+      --data-2: #ad431b;
+      --data-3: #8c6512;
+      --data-4: #5f6f32;
+      --data-context: #c9bfa9;
+
+      /* Fonts (Vazirmatn first for Persian RTL, paired with Lexend & DM Serif Display) */
+      --font-headline: 'Vazirmatn', 'DM Serif Display', sans-serif;
+      --font-body: 'Vazirmatn', 'Lexend', sans-serif;
+      --font-label: 'Vazirmatn', 'Lexend', sans-serif;
+      --font-latin-display: 'DM Serif Display', 'Vazirmatn', serif;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.75rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.55vw, 1.625rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 1.5rem;
+      --rounded-xl: 2rem;
+      --rounded-full: 9999px;
+
+      /* Borders & Effects */
+      --ink-border: 2px solid var(--outline);
+      --ink-border-thin: 1.5px solid var(--outline);
+      --shadow-ink-sm: 0 3px 0 var(--outline);
+      --shadow-ink-md: 0 5px 0 var(--outline);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .page-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-2xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .page-shell * {
+      min-width: 0;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-lg);
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-latin-display);
+      font-size: 1.35rem;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .brand-sep {
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1.5px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-pill:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    /* Pill Buttons */
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: var(--ink-border);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-pill-black {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    .btn-pill-black:hover {
+      background-color: var(--pill-black-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-black:active {
+      transform: translateY(0);
+    }
+
+    .btn-pill-cream {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      box-shadow: var(--shadow-ink-sm);
+    }
+
+    .btn-pill-cream:hover {
+      background-color: var(--surface-container);
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-olive {
+      background-color: var(--hero-olive-soft);
+      color: var(--on-surface);
+    }
+
+    .btn-pill-olive:hover {
+      background-color: var(--hero-olive);
+    }
+
+    .btn-pill.is-active {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+    }
+
+    /* Retro Stars */
+    .retro-star {
+      display: inline-block;
+      flex-shrink: 0;
+      color: var(--on-surface);
+    }
+
+    .retro-star-light {
+      color: var(--surface-container-low);
+    }
+
+    .retro-star-gold {
+      color: var(--tertiary);
+    }
+
+    /* Hero Section */
+    .hero-olive {
+      position: relative;
+      background-color: var(--hero-olive);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-ink-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: fit-content;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .hero-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--hero-olive-soft);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .hero-stat-num {
+      font-variant-numeric: tabular-nums;
+      font-weight: 900;
+    }
+
+    /* Hero Spotlight Pyramid Preview */
+    .hero-spotlight {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-ink-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .spotlight-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--ink-border-thin);
+      padding-bottom: var(--space-sm);
+    }
+
+    .spotlight-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .spotlight-brand {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Animated Feature Marquee */
+    .marquee-frame {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      gap: var(--space-lg);
+      animation: marqueeFlow 28s linear infinite;
+    }
+
+    .marquee-frame:hover .marquee-track,
+    .marquee-frame:focus-within .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-md);
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-pill-black);
+    }
+
+    @keyframes marqueeFlow {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+
+    /* Olfactory Insights Strip */
+    .insights-panel {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+
+    .family-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .family-bar-btn {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr) 44px;
+      align-items: center;
+      gap: var(--space-sm);
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      text-align: right;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .family-bar-btn:hover,
+    .family-bar-btn.is-selected {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .family-bar-label {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .family-bar-track {
+      height: 14px;
+      background-color: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .family-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--hero-olive);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .family-bar-btn.is-selected .family-bar-fill {
+      background-color: var(--pill-black);
+    }
+
+    .family-bar-count {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    .quick-notes-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .note-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--ink-border-thin);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .note-chip:hover {
+      background-color: var(--tertiary-wash);
+      transform: translateY(-1px);
+    }
+
+    .note-chip.is-active {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+    }
+
+    /* Filter Console */
+    .filter-console {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-ink-sm);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .pill-input,
+    .pill-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .pill-select {
+      padding-inline-end: var(--space-xl);
+    }
+
+    .filter-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-top: var(--ink-border-thin);
+      padding-top: var(--space-md);
+    }
+
+    .result-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background-color: var(--tertiary-wash);
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 800;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .filter-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Explorer Workspace (2-Column Catalog + Sticky Dossier) */
+    .explorer-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .perfume-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .perfume-card {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+      height: 100%;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .perfume-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-ink-md);
+    }
+
+    .perfume-card.is-selected {
+      background-color: var(--primary-container);
+      box-shadow: var(--shadow-ink-md);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .card-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface-container);
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-sm);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      border: var(--ink-border-thin);
+      background-color: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .bookmark-btn:hover {
+      background-color: var(--tertiary-wash);
+    }
+
+    .bookmark-btn.is-saved {
+      background-color: var(--pill-black);
+      color: var(--tertiary);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+
+    .meta-tag-olive {
+      background-color: var(--hero-olive-soft);
+    }
+
+    .card-accords-line {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .card-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1.5px dashed var(--outline-variant);
+    }
+
+    .card-season-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-pill-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.82rem;
+    }
+
+    /* Sticky Olfactory Dossier Inspector */
+    .dossier-panel {
+      position: sticky;
+      top: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-ink-md);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .dossier-head {
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: var(--ink-border);
+      padding-bottom: var(--space-md);
+    }
+
+    .dossier-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .dossier-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .dossier-subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Olfactory Pyramid Visual */
+    .pyramid-box {
+      background-color: var(--background);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .pyramid-tier {
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      position: relative;
+    }
+
+    .pyramid-tier-top {
+      background-color: var(--tertiary-wash);
+    }
+
+    .pyramid-tier-mid {
+      background-color: var(--primary-container);
+    }
+
+    .pyramid-tier-base {
+      background-color: var(--hero-olive-soft);
+    }
+
+    .tier-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .tier-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .tier-en {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .tier-notes-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tier-note-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tier-note-pill:hover {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+    }
+
+    .unregistered-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    /* Accords & Seasons inside Dossier */
+    .dossier-block {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .dossier-block-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .accords-bars {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .accord-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .accord-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .accord-track {
+      height: 12px;
+      background-color: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .accord-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+    }
+
+    .accord-row:nth-child(2) .accord-fill {
+      background-color: var(--secondary);
+    }
+
+    .accord-row:nth-child(3) .accord-fill {
+      background-color: var(--hero-olive-deep);
+    }
+
+    .accord-row:nth-child(4) .accord-fill {
+      background-color: var(--tertiary);
+    }
+
+    .season-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .season-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .season-pill.is-suitable {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+    }
+
+    .specs-table {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background-color: var(--background);
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .spec-item {
+      display: grid;
+      gap: 2px;
+    }
+
+    .spec-key {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .spec-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      overflow-wrap: break-word;
+    }
+
+    .record-id-line {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      word-break: break-all;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      display: grid;
+      gap: var(--space-md);
+      justify-items: center;
+    }
+
+    /* Retailers Section */
+    .retailers-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .retailers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .retailer-card {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-ink-sm);
+      display: grid;
+      gap: var(--space-md);
+      align-content: space-between;
+    }
+
+    .retailer-card:nth-child(2n) {
+      background-color: var(--tertiary-wash);
+    }
+
+    .retailer-card:nth-child(3) {
+      background-color: var(--primary-container);
+    }
+
+    .retailer-card:nth-child(4) {
+      background-color: var(--hero-olive-soft);
+    }
+
+    .retailer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .retailer-name {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--on-surface);
+    }
+
+    .retailer-badge {
+      background-color: var(--pill-black);
+      color: var(--on-pill-black);
+      border-radius: var(--rounded-full);
+      padding: 3px var(--space-sm);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .retailer-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+
+    .retailer-domain {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      width: fit-content;
+      background-color: var(--surface-container-low);
+      border: var(--ink-border-thin);
+      border-radius: var(--rounded-full);
+      padding: 3px var(--space-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Clean Minimal Footer */
+    .site-footer {
+      background-color: var(--surface-container-low);
+      border: var(--ink-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-md) var(--space-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    /* Container queries for perfume cards */
+    @container (max-width: 320px) {
+      .perfume-card {
+        padding: var(--space-md);
+      }
+      .card-action-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 980px) {
+      .hero-olive,
+      .insights-panel,
+      .explorer-workspace {
+        grid-template-columns: 1fr;
+      }
+      .dossier-panel {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: var(--space-sm) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .site-header {
+        border-radius: var(--rounded-lg);
+        padding: var(--space-sm) var(--space-md);
+      }
+      .hero-olive {
+        padding: var(--space-lg);
+      }
+      .site-footer {
+        border-radius: var(--rounded-lg);
+        padding: var(--space-md);
+        justify-content: center;
+        text-align: center;
+      }
+      .specs-table {
+        grid-template-columns: 1fr;
+      }
+      .season-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .marquee-track {
+        animation: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/src/home-additions.css">
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Minimal Clean Header -->
+    <header class="site-header">
+      <a href="#top" class="brand-lockup">
+        <svg class="retro-star" width="26" height="26" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+          <path d="M16 0L19.6 11.4L31 11.4L21.8 18.4L25.4 29.8L16 22.8L6.6 29.8L10.2 18.4L1 11.4L12.4 11.4Z"/>
+        </svg>
+        <span class="brand-wordmark"><bdi dir="ltr">SCENTIFY</bdi></span>
+        <span class="brand-sep">|</span>
+        <span>سنتیفای</span>
+      </a>
+
+      <nav class="nav-links" aria-label="ناوبری اصلی">
+        <a href="#explorer" class="nav-pill">بانک عطرها</a>
+        <a href="#search-console" class="nav-pill">جستجوی پیشرفته</a>
+        <a href="#retailers" class="nav-pill">فروشگاه‌های معتبر</a>
+        <button type="button" id="saved-filter-btn" class="btn-pill btn-pill-cream btn-pill-sm" onclick="toggleSavedOnly()">
+          <i data-lucide="bookmark" width="16" height="16"></i>
+          <span>منتخب‌ها (<span id="saved-count">۰</span>)</span>
+        </button>
+      </nav>
+      <nav class="nav-links extra-navigation" aria-label="امکانات حساب و کشف عطر">
+        <a href="/app.html#/brands" class="nav-pill">برندها</a>
+        <a href="/app.html#/compare" class="nav-pill">مقایسه عطرها</a>
+        <a href="/app.html#/recommend" class="nav-pill">عطریاب سلیقه‌ای</a>
+        <a href="/app.html#/advisor" class="nav-pill">مشاور هوشمند</a>
+        <a href="/app.html#/favorites" class="nav-pill">علاقه‌مندی‌های حساب</a>
+        <a href="/app.html#/login" id="account-link" class="btn-pill btn-pill-black btn-pill-sm">ورود / ثبت‌نام</a>
+        <a href="/app.html#/admin" id="admin-link" class="nav-pill" hidden>مدیریت</a>
+      </nav>
+    </header>
+
+    <!-- Olive Green Hero Section -->
+    <section id="top" class="hero-olive" aria-labelledby="hero-heading">
+      <div class="hero-content">
+        <div class="hero-kicker">
+          <svg class="retro-star" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+          </svg>
+          <span>بانک اطلاعات تخصصی عطرها</span>
+        </div>
+
+        <h1 id="hero-heading" class="hero-title">کالبدشکافی دقیق هرم بویایی و شناسنامه عطرها</h1>
+        <p class="hero-subtitle">
+          جستجو و بررسی تخصصی نت‌های ابتدایی، میانی و پایانی، آکوردهای اصلی و فصل مناسب استفاده در مرجع فارسی عطرهای بین‌المللی.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#explorer" class="btn-pill btn-pill-black">
+            <span>مشاهده بانک عطرها</span>
+            <i data-lucide="arrow-down-left" width="18" height="18"></i>
+          </a>
+          <button type="button" class="btn-pill btn-pill-cream" onclick="focusSearchBox()">
+            <i data-lucide="sliders-horizontal" width="18" height="18"></i>
+            <span>فیلتر بر اساس نت و برند</span>
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-pill">
+            <svg class="retro-star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+            </svg>
+            <span class="hero-stat-num" id="total-records">—</span>
+            <span>رکورد مرجع کل</span>
+          </div>
+          <div class="hero-stat-pill">
+            <span class="hero-stat-num" id="total-brands">—</span>
+            <span>برند ثبت‌شده</span>
+          </div>
+          <div class="hero-stat-pill">
+            <span class="hero-stat-num" id="indexed-sample-count">—</span>
+            <span>هرم بویایی کامل ثبت‌شده</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Featured Pyramid Card -->
+      <aside class="hero-spotlight" aria-label="پیش‌نمایش هرم بویایی">
+        <div class="spotlight-header">
+          <div>
+            <h2 class="spotlight-title" id="hero-spot-name">در حال بارگیری…</h2>
+            <div class="spotlight-brand" id="hero-spot-brand">—</div>
+          </div>
+          <svg class="retro-star" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+          </svg>
+        </div>
+
+        <div class="pyramid-tier pyramid-tier-top">
+          <div class="tier-label-row">
+            <span class="tier-name">نت ابتدایی</span>
+            <span class="tier-en"><bdi dir="ltr">Top Notes</bdi></span>
+          </div>
+          <div class="tier-notes-list" id="hero-spot-top"></div>
+        </div>
+
+        <div class="pyramid-tier pyramid-tier-mid">
+          <div class="tier-label-row">
+            <span class="tier-name">نت میانی</span>
+            <span class="tier-en"><bdi dir="ltr">Heart Notes</bdi></span>
+          </div>
+          <div class="tier-notes-list" id="hero-spot-mid"></div>
+        </div>
+
+        <div class="pyramid-tier pyramid-tier-base">
+          <div class="tier-label-row">
+            <span class="tier-name">نت پایانی</span>
+            <span class="tier-en"><bdi dir="ltr">Base Notes</bdi></span>
+          </div>
+          <div class="tier-notes-list" id="hero-spot-base"></div>
+        </div>
+
+        <button type="button" class="btn-pill btn-pill-black btn-pill-sm" onclick="cycleHeroPerfume()">
+          <i data-lucide="sparkles" width="16" height="16"></i>
+          <span>نمایش تصادفی عطر بعدی</span>
+        </button>
+      </aside>
+    </section>
+
+    <!-- Animated Feature Marquee Strip -->
+    <div class="marquee-frame" aria-label="نوار ویژگی‌های بانک عطرها">
+      <div class="marquee-track">
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          هرم بویایی سه‌لایه
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          تحلیل آکوردهای اصلی
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          جستجوی دو‌زبانه نت‌ها
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          تقویم فصلی مصرف
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          فیلتر گروه بویایی و برند
+        </span>
+        <span class="marquee-item">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          معرفی فروشگاه‌های معتبر ایرانی
+        </span>
+        <!-- Duplicate track for seamless loop -->
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          هرم بویایی سه‌لایه
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          تحلیل آکوردهای اصلی
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          جستجوی دو‌زبانه نت‌ها
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          تقویم فصلی مصرف
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-gold" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          فیلتر گروه بویایی و برند
+        </span>
+        <span class="marquee-item" aria-hidden="true">
+          <svg class="retro-star retro-star-light" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+          معرفی فروشگاه‌های معتبر ایرانی
+        </span>
+      </div>
+    </div>
+
+    <!-- Olfactory Family Distribution & Quick Note Filters -->
+    <section class="insights-panel" aria-labelledby="insights-heading">
+      <div>
+        <div class="section-heading-row">
+          <svg class="retro-star" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+          </svg>
+          <h2 id="insights-heading" class="section-heading">توزیع گروه‌های بویایی (فیلتر سریع)</h2>
+        </div>
+        <div id="family-bars" class="family-bars"></div>
+      </div>
+
+      <div>
+        <div class="section-heading-row">
+          <svg class="retro-star" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+          </svg>
+          <h2 class="section-heading">نت‌های کلیدی پرکاربرد</h2>
+        </div>
+        <div id="quick-notes-wrap" class="quick-notes-wrap"></div>
+      </div>
+    </section>
+
+    <!-- Advanced Search & Filter Console -->
+    <section id="search-console" class="filter-console" aria-labelledby="search-heading">
+      <div class="section-heading-row">
+        <svg class="retro-star" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+        </svg>
+        <h2 id="search-heading" class="section-heading">جستجو و فیلتر پیشرفته عطرها</h2>
+      </div>
+
+      <div class="filter-grid">
+        <div class="field-group">
+          <label for="search-input" class="field-label">نام عطر، برند یا نت (فارسی / انگلیسی)</label>
+          <input id="search-input" type="search" class="pill-input" oninput="applyFilters()" placeholder="مثال: ترنج، Aventus، یاس، افنان...">
+        </div>
+
+        <div class="field-group">
+          <label for="brand-select" class="field-label">فیلتر برند</label>
+          <select id="brand-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه برندها</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="family-select" class="field-label">گروه بویایی</label>
+          <select id="family-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه گروه‌های بویایی</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="note-select" class="field-label">نت بویایی</label>
+          <select id="note-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه نت‌ها</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="season-select" class="field-label">فصل مناسب</label>
+          <select id="season-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه فصول</option>
+            <option value="بهار">بهار</option>
+            <option value="تابستان">تابستان</option>
+            <option value="پاییز">پاییز</option>
+            <option value="زمستان">زمستان</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="conc-select" class="field-label">غلظت عطر</label>
+          <select id="conc-select" class="pill-select" onchange="applyFilters()">
+            <option value="">همه غلظت‌ها</option>
+          </select>
+        </div>
+        <div class="field-group"><label for="gender-select" class="field-label">جنسیت</label><select id="gender-select" class="pill-select" onchange="applyFilters()"><option value="">همه</option></select></div>
+        <div class="field-group"><label for="year-select" class="field-label">سال معرفی</label><select id="year-select" class="pill-select" onchange="applyFilters()"><option value="">همه سال‌ها</option></select></div>
+        <div class="field-group"><label for="longevity-select" class="field-label">ماندگاری</label><select id="longevity-select" class="pill-select" onchange="applyFilters()"><option value="">همه</option></select></div>
+        <div class="field-group"><label for="sillage-select" class="field-label">پخش بو</label><select id="sillage-select" class="pill-select" onchange="applyFilters()"><option value="">همه</option></select></div>
+      </div>
+
+      <div class="filter-footer-bar">
+        <div class="result-badge" id="result-counter" role="status" aria-live="polite">در حال بارگیری بانک اطلاعاتی…</div>
+        <div class="filter-actions-row"><span id="catalog-status" class="data-status" role="status">در حال اتصال…</span>
+          <button type="button" class="btn-pill btn-pill-cream btn-pill-sm" onclick="resetAllFilters()">
+            <i data-lucide="rotate-ccw" width="16" height="16"></i>
+            <span>پاک کردن فیلترها</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog & Olfactory Dossier Explorer -->
+    <section id="explorer" class="explorer-workspace" aria-label="فهرست عطرها و شناسنامه تخصصی">
+      <div>
+        <div id="perfume-grid" class="perfume-grid"></div>
+        <div id="pagination" class="pagination-controls" aria-label="صفحه‌بندی عطرها"></div>
+      </div>
+
+      <aside id="dossier-panel" class="dossier-panel" aria-labelledby="dossier-heading">
+        <div class="dossier-head">
+          <div class="dossier-title-row">
+            <div>
+              <span class="card-brand-pill" id="dossier-brand">—</span>
+              <h2 id="dossier-heading" class="dossier-title">در حال بارگیری…</h2>
+            </div>
+            <button type="button" id="dossier-bookmark-btn" class="bookmark-btn" aria-label="نشان کردن این عطر" onclick="toggleCurrentBookmark()">
+              <i data-lucide="bookmark" width="18" height="18"></i>
+            </button>
+          </div>
+          <p class="dossier-subtitle" id="dossier-conc-family">—</p>
+        </div>
+
+        <!-- 3-Tier Olfactory Pyramid -->
+        <div class="dossier-block">
+          <h3 class="dossier-block-title">
+            <i data-lucide="layers" width="18" height="18"></i>
+            <span>هرم بویایی (کلیک روی هر نت برای فیلتر)</span>
+          </h3>
+          <div class="pyramid-box">
+            <div class="pyramid-tier pyramid-tier-top">
+              <div class="tier-label-row">
+                <span class="tier-name">نت ابتدایی</span>
+                <span class="tier-en"><bdi dir="ltr">Top Notes</bdi></span>
+              </div>
+              <div class="tier-notes-list" id="dossier-top-notes"></div>
+            </div>
+
+            <div class="pyramid-tier pyramid-tier-mid">
+              <div class="tier-label-row">
+                <span class="tier-name">نت میانی</span>
+                <span class="tier-en"><bdi dir="ltr">Heart Notes</bdi></span>
+              </div>
+              <div class="tier-notes-list" id="dossier-mid-notes"></div>
+            </div>
+
+            <div class="pyramid-tier pyramid-tier-base">
+              <div class="tier-label-row">
+                <span class="tier-name">نت پایانی</span>
+                <span class="tier-en"><bdi dir="ltr">Base Notes</bdi></span>
+              </div>
+              <div class="tier-notes-list" id="dossier-base-notes"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Accords -->
+        <div class="dossier-block">
+          <h3 class="dossier-block-title">
+            <i data-lucide="sparkles" width="18" height="18"></i>
+            <span>آکوردهای اصلی</span>
+          </h3>
+          <div class="accords-bars" id="dossier-accords"></div>
+        </div>
+
+        <!-- Suitable Seasons -->
+        <div class="dossier-block">
+          <h3 class="dossier-block-title">
+            <i data-lucide="sun" width="18" height="18"></i>
+            <span>فصل‌های مناسب استفاده</span>
+          </h3>
+          <div class="season-grid" id="dossier-seasons"></div>
+        </div>
+
+        <!-- Technical Metadata -->
+        <div class="dossier-block">
+          <h3 class="dossier-block-title">
+            <i data-lucide="file-text" width="18" height="18"></i>
+            <span>اطلاعات شناسنامه سند</span>
+          </h3>
+          <div class="specs-table" id="dossier-specs"></div>
+          <div class="record-id-line" id="dossier-all-notes"></div>
+          <div class="record-id-line" id="dossier-id"></div>
+          <p id="dossier-description" class="record-id-line"></p>
+          <div class="dossier-actions"><a id="dossier-source" class="btn-pill btn-pill-cream btn-pill-sm" target="_blank" rel="noopener noreferrer" hidden>منبع اطلاعات</a><a id="dossier-detail" class="btn-pill btn-pill-black btn-pill-sm" href="/app.html#/catalog">صفحه اختصاصی و نظرات</a><button type="button" class="btn-pill btn-pill-cream btn-pill-sm" id="dossier-compare" onclick="addToCompare()">افزودن به مقایسه</button><a id="dossier-store" href="/app.html#/stores" class="btn-pill btn-pill-cream btn-pill-sm">فروشگاه‌ها</a></div>
+          <div class="record-id-line" role="status" id="dossier-message"></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Trusted Iranian Retailers Section -->
+    <section id="retailers" class="retailers-section" aria-labelledby="retailers-heading">
+      <div class="section-heading-row">
+        <svg class="retro-star" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/>
+        </svg>
+        <h2 id="retailers-heading" class="section-heading">فروشگاه‌های معتبر عرضه‌کننده عطر در ایران</h2>
+      </div>
+
+      <div class="retailers-grid" id="retailers-grid"></div>
+      <p class="data-status">خرید و پرداخت در وب‌سایت فروشنده انجام می‌شود؛ قیمت، موجودی و اصالت کالا را پیش از خرید بررسی کنید.</p>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="site-footer">
+      <span><bdi dir="ltr">SCENTIFY</bdi> | بانک اطلاعات تخصصی عطرها</span>
+      <span>منبع داده‌ها: <a href="https://www.scento.com/perfume-database" target="_blank" rel="noopener noreferrer">Scento</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) و <a href="https://10ml.com/perfume-api" target="_blank" rel="noopener noreferrer">10ML Fragrance Index</a> و <a href="https://fragrancehunter.ai/studies/" target="_blank" rel="noopener noreferrer">Fragrance Hunter (CC BY 4.0)</a></span><span><a href="/app.html#/about">درباره ما</a> • <a href="/app.html#/contact">تماس با ما</a></span>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/home.js"></script>
+</body>
+</html>

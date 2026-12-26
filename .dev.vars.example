@@ -1,0 +1,7 @@
+# Copy to .env for local Vite development. Never commit your filled .env.
+# Use ONLY the public (anon/publishable) Supabase key; never service_role/secret.
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+# AI is configured ONLY in host/Worker secrets; Vite development does not enable AI.
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4.1-mini
